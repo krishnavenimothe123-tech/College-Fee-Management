@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reminders | CampusPay</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        .reminder-page {
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+        }
+
+        .secondary-btn {
+            background: white;
+            border: 1px solid #d0d5dd;
+        }
+
+        /* STATS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-card p {
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 23px;
+            margin: 8px 0;
+        }
+
+        .stat-card small {
+            color: #98a2b3;
+            font-size: 10px;
+        }
+
+        /* TABLE */
+
+        .table-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .table-header h3 {
+            font-size: 16px;
+        }
+
+        .table-header p {
+            color: #98a2b3;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 9px 11px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #f9fafb;
+            color: #667085;
+            font-size: 10px;
+            text-align: left;
+            padding: 13px 15px;
+            border-top: 1px solid #eaecf0;
+            border-bottom: 1px solid #eaecf0;
+        }
+
+        td {
+            padding: 14px 15px;
+            font-size: 11px;
+            border-bottom: 1px solid #f2f4f7;
+        }
+
+        .reminder-id {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .student {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .student strong {
+            display: block;
+        }
+
+        .student small {
+            display: block;
+            color: #98a2b3;
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        .amount {
+            font-weight: 700;
+        }
+
+        /* TYPE */
+
+        .type {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .sent {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .scheduled {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .failed {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        /* ACTION */
+
+        .action-btn {
+            width: 30px;
+            height: 30px;
+
+            border: none;
+            border-radius: 6px;
+
+            background: #f2f4f7;
+
+            cursor: pointer;
+
+            margin-right: 4px;
+        }
+
+        .action-btn:hover {
+            background: #e4e7ec;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.5);
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+
+            width: 650px;
+            max-width: 100%;
+
+            max-height: 90vh;
+            overflow-y: auto;
+
+            border-radius: 12px;
+
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+        .close-btn {
+            border: none;
+            background: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px;
+
+            border: 1px solid #d0d5dd;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 12px;
+
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .reminder-page {
+                padding: 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+    <script src="js/auth.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <div>
+
+            <h2>CampusPay</h2>
+
+            <small>Fee Management</small>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <p class="menu-title">
+            MAIN
+        </p>
+
+        <a href="index.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="students.html">
+            <i class="fa-solid fa-users"></i>
+            Students
+        </a>
+
+
+        <p class="menu-title">
+            FEE MANAGEMENT
+        </p>
+
+        <a href="fees.html">
+            <i class="fa-solid fa-money-bill"></i>
+            Fee Structure
+        </a>
+
+        <a href="payments.html">
+            <i class="fa-solid fa-credit-card"></i>
+            Payments
+        </a>
+
+        <a href="invoices.html">
+            <i class="fa-solid fa-file-invoice"></i>
+            Invoices
+        </a>
+
+        <a href="receipts.html">
+            <i class="fa-solid fa-receipt"></i>
+            Receipts
+        </a>
+
+        <a href="scholarships.html">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Scholarships
+        </a>
+
+        <a href="installments.html">
+            <i class="fa-solid fa-calendar"></i>
+            Installments
+        </a>
+
+        <a href="refunds.html">
+            <i class="fa-solid fa-rotate-left"></i>
+            Refunds
+        </a>
+
+
+        <p class="menu-title">
+            MONITORING
+        </p>
+
+        <a href="reminders.html"
+           class="active">
+
+            <i class="fa-solid fa-bell"></i>
+
+            Reminders
+
+        </a>
+
+
+        <p class="menu-title">
+            REPORTS
+        </p>
+
+        <a href="reports.html">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Reports
+
+        </a>
+
+
+        <p class="menu-title">
+            SYSTEM
+        </p>
+
+        <a href="settings.html">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="search">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search reminders...">
+
+        </div>
+
+
+        <div class="admin">
+
+            <i class="fa-regular fa-bell"></i>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div>
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <small>
+                        Finance Office
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE -->
+
+    <div class="reminder-page">
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Fee Reminders
+                </h1>
+
+                <p>
+                    Send and schedule reminders for pending and overdue fees.
+                </p>
+
+            </div>
+
+
+            <div class="header-buttons">
+
+                <button
+                    class="secondary-btn"
+                    onclick="sendBulkReminder()">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Send Bulk
+
+                </button>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="openModal()">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    New Reminder
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <p>
+                    Total Reminders
+                </p>
+
+                <h2>
+                    1,486
+                </h2>
+
+                <small>
+                    Sent this academic year
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>
+                    Sent Today
+                </p>
+
+                <h2>
+                    48
+                </h2>
+
+                <small>
+                    Successfully delivered
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>
+                    Scheduled
+                </p>
+
+                <h2>
+                    126
+                </h2>
+
+                <small>
+                    Upcoming reminders
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>
+                    Failed
+                </p>
+
+                <h2>
+                    12
+                </h2>
+
+                <small>
+                    Need attention
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+                    <h3>
+                        Reminder History
+                    </h3>
+
+                    <p>
+                        Track fee reminders sent to students
+                    </p>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchReminder"
+                        placeholder="Search..."
+                        onkeyup="searchReminders()">
+
+
+                    <select
+                        id="statusFilter"
+                        onchange="filterReminders()">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Sent">
+                            Sent
+                        </option>
+
+                        <option value="Scheduled">
+                            Scheduled
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Failed">
+                            Failed
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+
+                <table id="reminderTable">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                REMINDER ID
+                            </th>
+
+                            <th>
+                                STUDENT
+                            </th>
+
+                            <th>
+                                TYPE
+                            </th>
+
+                            <th>
+                                MESSAGE
+                            </th>
+
+                            <th>
+                                DUE AMOUNT
+                            </th>
+
+                            <th>
+                                CHANNEL
+                            </th>
+
+                            <th>
+                                DATE
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                ACTION
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="reminderBody">
+
+
+                        <!-- ROW 1 -->
+
+                        <tr data-status="Sent">
+
+                            <td class="reminder-id">
+                                REM-2026-001
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        NT
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Neha Tabassum
+                                        </strong>
+
+                                        <small>
+                                            STU20260041
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="type">
+
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                                    Due Fee
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+                                Tuition fee payment reminder
+                            </td>
+
+
+                            <td class="amount">
+                                ₹20,000
+                            </td>
+
+
+                            <td>
+                                SMS
+                            </td>
+
+
+                            <td>
+                                13 Aug 2026
+                            </td>
+
+
+                            <td>
+
+                                <span class="status sent">
+                                    Sent
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewReminder(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteReminder(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 2 -->
+
+                        <tr data-status="Scheduled">
+
+                            <td class="reminder-id">
+                                REM-2026-002
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        AR
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Arjun Reddy
+                                        </strong>
+
+                                        <small>
+                                            STU20260108
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="type">
+
+                                    <i class="fa-solid fa-calendar"></i>
+
+                                    Upcoming
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+                                Installment due reminder
+                            </td>
+
+
+                            <td class="amount">
+                                ₹15,000
+                            </td>
+
+
+                            <td>
+                                Email
+                            </td>
+
+
+                            <td>
+                                14 Aug 2026
+                            </td>
+
+
+                            <td>
+
+                                <span class="status scheduled">
+                                    Scheduled
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewReminder(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteReminder(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 3 -->
+
+                        <tr data-status="Pending">
+
+                            <td class="reminder-id">
+                                REM-2026-003
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        SK
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Saima Khan
+                                        </strong>
+
+                                        <small>
+                                            STU20260077
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="type">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                    Overdue
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+                                Overdue examination fee reminder
+                            </td>
+
+
+                            <td class="amount">
+                                ₹3,000
+                            </td>
+
+
+                            <td>
+                                WhatsApp
+                            </td>
+
+
+                            <td>
+                                13 Aug 2026
+                            </td>
+
+
+                            <td>
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewReminder(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteReminder(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 4 -->
+
+                        <tr data-status="Failed">
+
+                            <td class="reminder-id">
+                                REM-2026-004
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        RM
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Rahul Mehta
+                                        </strong>
+
+                                        <small>
+                                            STU20260091
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="type">
+
+                                    <i class="fa-solid fa-circle-xmark"></i>
+
+                                    Overdue
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+                                Fee payment reminder
+                            </td>
+
+
+                            <td class="amount">
+                                ₹10,000
+                            </td>
+
+
+                            <td>
+                                Email
+                            </td>
+
+
+                            <td>
+                                12 Aug 2026
+                            </td>
+
+
+                            <td>
+
+                                <span class="status failed">
+                                    Failed
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewReminder(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteReminder(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NEW REMINDER MODAL -->
+
+<div
+    class="modal"
+    id="reminderModal">
+
+
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Create Fee Reminder
+            </h2>
+
+
+            <button
+                class="close-btn"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="reminderForm"
+            onsubmit="addReminder(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Reminder ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reminderId"
+                        value="REM-2026-005"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="STU20260001"
+                        required>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter student name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Reminder Type
+                    </label>
+
+                    <select
+                        id="reminderType"
+                        required>
+
+                        <option value="">
+                            Select Type
+                        </option>
+
+                        <option>
+                            Due Fee
+                        </option>
+
+                        <option>
+                            Upcoming
+                        </option>
+
+                        <option>
+                            Overdue
+                        </option>
+
+                        <option>
+                            Final Notice
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Due Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="dueAmount"
+                        min="0"
+                        placeholder="20000"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Channel
+                    </label>
+
+                    <select
+                        id="channel"
+                        required>
+
+                        <option value="">
+                            Select Channel
+                        </option>
+
+                        <option>
+                            SMS
+                        </option>
+
+                        <option>
+                            Email
+                        </option>
+
+                        <option>
+                            WhatsApp
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Reminder Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="reminderDate"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select
+                        id="reminderStatus"
+                        required>
+
+                        <option>
+                            Pending
+                        </option>
+
+                        <option>
+                            Scheduled
+                        </option>
+
+                        <option>
+                            Sent
+                        </option>
+
+                        <option>
+                            Failed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Message
+                    </label>
+
+                    <textarea
+                        id="reminderMessage"
+                        placeholder="Enter reminder message..."
+                        required></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Create Reminder
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* OPEN MODAL */
+
+function openModal() {
+
+    document
+        .getElementById("reminderModal")
+        .style.display = "flex";
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeModal() {
+
+    document
+        .getElementById("reminderModal")
+        .style.display = "none";
+
+}
+
+
+/* ADD REMINDER */
+
+function addReminder(event) {
+
+    event.preventDefault();
+
+
+    const id =
+        document
+        .getElementById("reminderId")
+        .value;
+
+
+    const studentId =
+        document
+        .getElementById("studentId")
+        .value;
+
+
+    const studentName =
+        document
+        .getElementById("studentName")
+        .value;
+
+
+    const type =
+        document
+        .getElementById("reminderType")
+        .value;
+
+
+    const amount =
+        Number(
+            document
+            .getElementById("dueAmount")
+            .value
+        );
+
+
+    const channel =
+        document
+        .getElementById("channel")
+        .value;
+
+
+    const date =
+        document
+        .getElementById("reminderDate")
+        .value;
+
+
+    const status =
+        document
+        .getElementById("reminderStatus")
+        .value;
+
+
+    const message =
+        document
+        .getElementById("reminderMessage")
+        .value;
+
+
+    const initials =
+        studentName
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase();
+
+
+    let statusClass = "pending";
+
+
+    if (status === "Sent") {
+        statusClass = "sent";
+    }
+
+    if (status === "Scheduled") {
+        statusClass = "scheduled";
+    }
+
+    if (status === "Failed") {
+        statusClass = "failed";
+    }
+
+
+    const formattedDate =
+        new Date(date)
+        .toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+
+    const row =
+        document.createElement("tr");
+
+
+    row.setAttribute(
+        "data-status",
+        status
+    );
+
+
+    row.innerHTML = `
+
+        <td class="reminder-id">
+            ${id}
+        </td>
+
+
+        <td>
+
+            <div class="student">
+
+                <div class="avatar">
+                    ${initials}
+                </div>
+
+                <div>
+
+                    <strong>
+                        ${studentName}
+                    </strong>
+
+                    <small>
+                        ${studentId}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </td>
+
+
+        <td>
+
+            <span class="type">
+
+                <i class="fa-solid fa-bell"></i>
+
+                ${type}
+
+            </span>
+
+        </td>
+
+
+        <td>
+            ${message}
+        </td>
+
+
+        <td class="amount">
+            ₹${amount.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ${channel}
+        </td>
+
+
+        <td>
+            ${formattedDate}
+        </td>
+
+
+        <td>
+
+            <span class="status ${statusClass}">
+                ${status}
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <button
+                class="action-btn"
+                onclick="viewReminder(this)">
+
+                <i class="fa-solid fa-eye"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="deleteReminder(this)">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </td>
+
+    `;
+
+
+    document
+        .getElementById("reminderBody")
+        .prepend(row);
+
+
+    document
+        .getElementById("reminderForm")
+        .reset();
+
+
+    closeModal();
+
+
+    alert(
+        "Reminder created successfully!"
+    );
+
+}
+
+
+/* SEARCH */
+
+function searchReminders() {
+
+    const search =
+        document
+        .getElementById("searchReminder")
+        .value
+        .toLowerCase();
+
+
+    const rows =
+        document.querySelectorAll(
+            "#reminderBody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const text =
+            row.innerText.toLowerCase();
+
+
+        row.style.display =
+            text.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* FILTER */
+
+function filterReminders() {
+
+    const status =
+        document
+        .getElementById("statusFilter")
+        .value;
+
+
+    const rows =
+        document.querySelectorAll(
+            "#reminderBody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const rowStatus =
+            row.getAttribute("data-status");
+
+
+        if (
+            status === "all" ||
+            status === rowStatus
+        ) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+/* VIEW */
+
+function viewReminder(button) {
+
+    const row =
+        button.closest("tr");
+
+
+    const student =
+        row.cells[1]
+        .querySelector("strong")
+        .innerText;
+
+
+    const studentId =
+        row.cells[1]
+        .querySelector("small")
+        .innerText;
+
+
+    alert(
+
+        "REMINDER DETAILS\n\n" +
+
+        "Reminder ID: " +
+        row.cells[0].innerText.trim() +
+
+        "\nStudent: " +
+        student +
+
+        "\nStudent ID: " +
+        studentId +
+
+        "\nType: " +
+        row.cells[2].innerText.trim() +
+
+        "\nMessage: " +
+        row.cells[3].innerText.trim() +
+
+        "\nDue Amount: " +
+        row.cells[4].innerText.trim() +
+
+        "\nChannel: " +
+        row.cells[5].innerText.trim() +
+
+        "\nDate: " +
+        row.cells[6].innerText.trim() +
+
+        "\nStatus: " +
+        row.cells[7].innerText.trim()
+
+    );
+
+}
+
+
+/* DELETE */
+
+function deleteReminder(button) {
+
+    const row =
+        button.closest("tr");
+
+
+    const id =
+        row.cells[0].innerText.trim();
+
+
+    if (
+        confirm(
+            "Delete reminder " +
+            id +
+            "?"
+        )
+    ) {
+
+        row.remove();
+
+        alert(
+            "Reminder deleted successfully."
+        );
+
+    }
+
+}
+
+
+/* BULK REMINDER */
+
+function sendBulkReminder() {
+
+    const confirmation =
+        confirm(
+            "Send reminders to all students with pending or overdue fees?"
+        );
+
+
+    if (confirmation) {
+
+        alert(
+            "Bulk reminder process started successfully!"
+        );
+
+    }
+
+}
+
+
+/* EXPORT */
+
+function exportReminders() {
+
+    const rows =
+        document.querySelectorAll(
+            "#reminderBody tr"
+        );
+
+
+    let csv =
+        "Reminder ID,Student,Student ID,Type,Message,Due Amount,Channel,Date,Status\n";
+
+
+    rows.forEach(function(row) {
+
+        const student =
+            row.cells[1]
+            .querySelector("strong")
+            .innerText;
+
+
+        const studentId =
+            row.cells[1]
+            .querySelector("small")
+            .innerText;
+
+
+        csv +=
+            `"${row.cells[0].innerText.trim()}","${student}","${studentId}","${row.cells[2].innerText.trim()}","${row.cells[3].innerText.trim()}","${row.cells[4].innerText.trim()}","${row.cells[5].innerText.trim()}","${row.cells[6].innerText.trim()}","${row.cells[7].innerText.trim()}"\n`;
+
+    });
+
+
+    const blob =
+        new Blob(
+            [csv],
+            {
+                type: "text/csv"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+    link.download =
+        "fee_reminders.csv";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* CLOSE MODAL OUTSIDE */
+
+window.onclick = function(event) {
+
+    const modal =
+        document.getElementById(
+            "reminderModal"
+        );
+
+
+    if (event.target === modal) {
+
+        closeModal();
+
+    }
+
+};
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | CampusPay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        .settings-page {
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+        }
+
+        .settings-menu {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 10px;
+            height: fit-content;
+        }
+
+        .settings-menu button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            text-align: left;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+            margin-bottom: 3px;
+            color: #475467;
+        }
+
+        .settings-menu button i {
+            width: 22px;
+            margin-right: 5px;
+        }
+
+        .settings-menu button:hover {
+            background: #f2f4f7;
+        }
+
+        .settings-menu button.active {
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .settings-content {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .section-header {
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eaecf0;
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .section-header p {
+            font-size: 11px;
+            color: #667085;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 11px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 11px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4f46e5;
+        }
+
+        .save-area {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eaecf0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .primary-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+        }
+
+        .secondary-btn {
+            background: white;
+            border: 1px solid #d0d5dd;
+        }
+
+        /* TOGGLE */
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f2f4f7;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .setting-info span {
+            color: #667085;
+            font-size: 10px;
+        }
+
+        .switch {
+            position: relative;
+            width: 42px;
+            height: 23px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #d0d5dd;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 17px;
+            width: 17px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .switch input:checked + .slider {
+            background: #4f46e5;
+        }
+
+        .switch input:checked + .slider:before {
+            transform: translateX(19px);
+        }
+
+        /* PROFILE */
+
+        .profile-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: #f9fafb;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .large-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .profile-box h3 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .profile-box p {
+            color: #667085;
+            font-size: 10px;
+        }
+
+        /* SECURITY */
+
+        .security-card {
+            border: 1px solid #eaecf0;
+            border-radius: 9px;
+            padding: 17px;
+            margin-bottom: 12px;
+        }
+
+        .security-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .security-card strong {
+            font-size: 12px;
+        }
+
+        .security-card p {
+            font-size: 10px;
+            color: #667085;
+            margin-top: 5px;
+        }
+
+        .danger-btn {
+            padding: 8px 12px;
+            border: 1px solid #fca5a5;
+            color: #b91c1c;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        @media(max-width: 900px) {
+
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .settings-page {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .settings-menu {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+    <script src="js/auth.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <div>
+
+            <h2>CampusPay</h2>
+
+            <small>Fee Management</small>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <p class="menu-title">MAIN</p>
+
+        <a href="index.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="students.html">
+            <i class="fa-solid fa-users"></i>
+            Students
+        </a>
+
+
+        <p class="menu-title">FEE MANAGEMENT</p>
+
+        <a href="fees.html">
+            <i class="fa-solid fa-money-bill"></i>
+            Fee Structure
+        </a>
+
+        <a href="payments.html">
+            <i class="fa-solid fa-credit-card"></i>
+            Payments
+        </a>
+
+        <a href="invoices.html">
+            <i class="fa-solid fa-file-invoice"></i>
+            Invoices
+        </a>
+
+        <a href="receipts.html">
+            <i class="fa-solid fa-receipt"></i>
+            Receipts
+        </a>
+
+        <a href="scholarships.html">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Scholarships
+        </a>
+
+        <a href="installments.html">
+            <i class="fa-solid fa-calendar"></i>
+            Installments
+        </a>
+
+        <a href="refunds.html">
+            <i class="fa-solid fa-rotate-left"></i>
+            Refunds
+        </a>
+
+
+        <p class="menu-title">MONITORING</p>
+
+        <a href="reminders.html">
+            <i class="fa-solid fa-bell"></i>
+            Reminders
+        </a>
+
+
+        <p class="menu-title">REPORTS</p>
+
+        <a href="reports.html">
+            <i class="fa-solid fa-chart-column"></i>
+            Reports
+        </a>
+
+
+        <p class="menu-title">SYSTEM</p>
+
+        <a href="settings.html" class="active">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="search">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search settings...">
+
+        </div>
+
+
+        <div class="admin">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div>
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <small>
+                        Finance Office
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SETTINGS -->
+
+    <div class="settings-page">
+
+
+        <div class="page-header">
+
+            <h1>
+                Settings
+            </h1>
+
+            <p>
+                Manage college, fee, payment, notification and administrator settings.
+            </p>
+
+        </div>
+
+
+        <div class="settings-layout">
+
+
+            <!-- SETTINGS MENU -->
+
+            <div class="settings-menu">
+
+                <button
+                    class="active"
+                    onclick="showSection('college', this)">
+
+                    <i class="fa-solid fa-building-columns"></i>
+
+                    College Information
+
+                </button>
+
+
+                <button
+                    onclick="showSection('academic', this)">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    Academic Settings
+
+                </button>
+
+
+                <button
+                    onclick="showSection('fee', this)">
+
+                    <i class="fa-solid fa-money-bill"></i>
+
+                    Fee Settings
+
+                </button>
+
+
+                <button
+                    onclick="showSection('payment', this)">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                    Payment Settings
+
+                </button>
+
+
+                <button
+                    onclick="showSection('notifications', this)">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    Notifications
+
+                </button>
+
+
+                <button
+                    onclick="showSection('profile', this)">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Admin Profile
+
+                </button>
+
+
+                <button
+                    onclick="showSection('security', this)">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Security
+
+                </button>
+
+            </div>
+
+
+            <!-- CONTENT -->
+
+            <div class="settings-content">
+
+
+                <!-- COLLEGE -->
+
+                <div
+                    id="college"
+                    class="settings-section active">
+
+                    <div class="section-header">
+
+                        <h2>
+                            College Information
+                        </h2>
+
+                        <p>
+                            Update the basic information displayed on fee documents and receipts.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group full">
+
+                            <label>
+                                College Name
+                            </label>
+
+                            <input
+                                id="collegeName"
+                                value="Sreenidhi Institute of Science and Technology">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                College Code
+                            </label>
+
+                            <input
+                                value="SNIST">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                University
+                            </label>
+
+                            <input
+                                value="Jawaharlal Nehru Technological University Hyderabad">
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label>
+                                Address
+                            </label>
+
+                            <textarea>Yamnampet Village, Ghatkesar Mandal, Hyderabad, Telangana</textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                value="finance@college.edu">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone
+                            </label>
+
+                            <input
+                                value="+91 98765 43210">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Website
+                            </label>
+
+                            <input
+                                value="www.college.edu">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                GST / Registration Number
+                            </label>
+
+                            <input
+                                value="REG2026SNIST">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="save-area">
+
+                        <button
+                            class="secondary-btn"
+                            onclick="resetForm()">
+
+                            Reset
+
+                        </button>
+
+                        <button
+                            class="primary-btn"
+                            onclick="saveSettings()">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACADEMIC -->
+
+                <div
+                    id="academic"
+                    class="settings-section">
+
+                    <div class="section-header">
+
+                        <h2>
+                            Academic Settings
+                        </h2>
+
+                        <p>
+                            Configure academic year, semesters and current session.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Current Academic Year
+                            </label>
+
+                            <select>
+
+                                <option selected>
+                                    2026-27
+                                </option>
+
+                                <option>
+                                    2025-26
+                                </option>
+
+                                <option>
+                                    2024-25
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Current Semester
+                            </label>
+
+                            <select>
+
+                                <option>
+                                    1st Semester
+                                </option>
+
+                                <option selected>
+                                    2nd Semester
+                                </option>
+
+                                <option>
+                                    3rd Semester
+                                </option>
+
+                                <option>
+                                    4th Semester
+                                </option>
+
+                                <option>
+                                    5th Semester
+                                </option>
+
+                                <option>
+                                    6th Semester
+                                </option>
+
+                                <option>
+                                    7th Semester
+                                </option>
+
+                                <option>
+                                    8th Semester
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Academic Year Start
+                            </label>
+
+                            <input
+                                type="date"
+                                value="2026-06-01">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Academic Year End
+                            </label>
+
+                            <input
+                                type="date"
+                                value="2027-05-31">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Currency
+                            </label>
+
+                            <select>
+
+                                <option selected>
+                                    Indian Rupee (₹)
+                                </option>
+
+                                <option>
+                                    US Dollar ($)
+                                </option>
+
+                                <option>
+                                    Euro (€)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Late Fee Grace Period
+                            </label>
+
+                            <input
+                                type="number"
+                                value="7">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="save-area">
+
+                        <button
+                            class="primary-btn"
+                            onclick="saveSettings()">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FEE -->
+
+                <div
+                    id="fee"
+                    class="settings-section">
+
+                    <div class="section-header">
+
+                        <h2>
+                            Fee Settings
+                        </h2>
+
+                        <p>
+                            Configure default fee rules and late payment policies.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Default Late Fee
+                            </label>
+
+                            <input
+                                type="number"
+                                value="500">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Late Fee Type
+                            </label>
+
+                            <select>
+
+                                <option>
+                                    Fixed Amount
+                                </option>
+
+                                <option>
+                                    Percentage
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Maximum Late Fee
+                            </label>
+
+                            <input
+                                type="number"
+                                value="5000">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Due Date Reminder
+                            </label>
+
+                            <input
+                                type="number"
+                                value="7">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Enable Late Fee
+                            </strong>
+
+                            <span>
+                                Automatically apply late fees after the due date.
+                            </span>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Allow Partial Payments
+                            </strong>
+
+                            <span>
+                                Students can pay their fees in multiple transactions.
+                            </span>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Auto Generate Invoice
+                            </strong>
+
+                            <span>
+                                Generate invoice automatically when a fee is assigned.
+                            </span>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="save-area">
+
+                        <button
+                            class="primary-btn"
+                            onclick="saveSettings()">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+
+                <div
+                    id="payment"
+                    class="settings-section">
+
+                    <div class="section-header">
+
+                        <h2>
+                            Payment Settings
+                        </h2>
+
+                        <p>
+                            Configure the payment methods accepted by the college.
+                        </p>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                UPI Payments
+                            </strong>
+
+                            <span>
+                                Accept payments through UPI.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Credit / Debit Cards
+                            </strong>
+
+                            <span>
+                                Accept Visa, Mastercard and other cards.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Net Banking
+                            </strong>
+
+                            <span>
+                                Allow students to pay using net banking.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Cash Payments
+                            </strong>
+
+                            <span>
+                                Allow finance office to record cash payments.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="form-grid"
+                         style="margin-top:20px;">
+
+                        <div class="form-group">
+
+                            <label>
+                                Payment Gateway
+                            </label>
+
+                            <select>
+
+                                <option>
+                                    Razorpay
+                                </option>
+
+                                <option>
+                                    Stripe
+                                </option>
+
+                                <option>
+                                    PayU
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Settlement Account
+                            </label>
+
+                            <input
+                                value="XXXX XXXX 4521">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="save-area">
+
+                        <button
+                            class="primary-btn"
+                            onclick="saveSettings()">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS -->
+
+                <div
+                    id="notifications"
+                    class="settings-section">
+
+                    <div class="section-header">
+
+                        <h2>
+                            Notification Settings
+                        </h2>
+
+                        <p>
+                            Choose which notifications are sent to students and administrators.
+                        </p>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Fee Due Reminder
+                            </strong>
+
+                            <span>
+                                Send reminders before the fee due date.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Payment Confirmation
+                            </strong>
+
+                            <span>
+                                Notify students after successful payment.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Invoice Notification
+                            </strong>
+
+                            <span>
+                                Send invoice when generated.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Overdue Fee Notification
+                            </strong>
+
+                            <span>
+                                Notify students when their fees become overdue.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div class="setting-info">
+
+                            <strong>
+                                Admin Notifications
+                            </strong>
+
+                            <span>
+                                Notify finance administrators about important events.
+                            </span>
+
+                        </div>
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="save-area">
+
+                        <button
+                            class="primary-btn"
+                            onclick="saveSettings()">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE -->
+
+                <div
+                    id="profile"
+                    class="settings-section">
+
+                    <div class="section-header">
+
+                        <h2>
+                            Administrator Profile
+                        </h2>
+
+                        <p>
+                            Manage your administrator account information.
+                        </p>
+
+                    </div>
+
+
+                    <div class="profile-box">
+
+                        <div class="large-avatar">
+                            AD
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Admin
+                            </h3>
+
+                            <p>
+                                Finance Office Administrator
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                First Name
+                            </label>
+
+                            <input
+                                value="Admin">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Last Name
+                            </label>
+
+                            <input
+                                value="User">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                value="admin@college.edu">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone
+                            </label>
+
+                            <input
+                                value="+91 98765 43210">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Role
+                            </label>
+
+                            <input
+                                value="Finance Administrator"
+                                disabled>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="save-area">
+
+                        <button
+                            class="primary-btn"
+                            onclick="saveSettings()">
+
+                            Update Profile
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div
+                    id="security"
+                    class="settings-section">
+
+                    <div class="section-header">
+
+                        <h2>
+                            Security
+                        </h2>
+
+                        <p>
+                            Protect your account and manage login security.
+                        </p>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <div class="security-card-header">
+
+                            <div>
+
+                                <strong>
+                                    Change Password
+                                </strong>
+
+                                <p>
+                                    Update your administrator password regularly.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="secondary-btn"
+                                onclick="changePassword()">
+
+                                Change
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <div class="security-card-header">
+
+                            <div>
+
+                                <strong>
+                                    Two-Factor Authentication
+                                </strong>
+
+                                <p>
+                                    Add an extra layer of security to your account.
+                                </p>
+
+                            </div>
+
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked>
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <div class="security-card-header">
+
+                            <div>
+
+                                <strong>
+                                    Login Notifications
+                                </strong>
+
+                                <p>
+                                    Receive notifications whenever your account is accessed.
+                                </p>
+
+                            </div>
+
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    checked>
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <div class="security-card-header">
+
+                            <div>
+
+                                <strong>
+                                    Active Sessions
+                                </strong>
+
+                                <p>
+                                    Manage devices currently logged into the account.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="secondary-btn"
+                                onclick="viewSessions()">
+
+                                View
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <div class="security-card-header">
+
+                            <div>
+
+                                <strong>
+                                    Sign Out From All Devices
+                                </strong>
+
+                                <p>
+                                    End all active sessions except this one.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="danger-btn"
+                                onclick="signOutAll()">
+
+                                Sign Out All
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* SWITCH SETTINGS SECTIONS */
+
+function showSection(sectionId, button) {
+
+    const sections =
+        document.querySelectorAll(
+            ".settings-section"
+        );
+
+    sections.forEach(function(section) {
+
+        section.classList.remove("active");
+
+    });
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".settings-menu button"
+        );
+
+    buttons.forEach(function(btn) {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    document
+        .getElementById(sectionId)
+        .classList.add("active");
+
+
+    button.classList.add("active");
+
+}
+
+
+/* SAVE */
+
+function saveSettings() {
+
+    alert(
+        "Settings saved successfully!"
+    );
+
+}
+
+
+/* RESET */
+
+function resetForm() {
+
+    if (
+        confirm(
+            "Reset the current settings?"
+        )
+    ) {
+
+        location.reload();
+
+    }
+
+}
+
+
+/* CHANGE PASSWORD */
+
+function changePassword() {
+
+    const password =
+        prompt(
+            "Enter your new password:"
+        );
+
+
+    if (password === null) {
+        return;
+    }
+
+
+    if (password.length < 6) {
+
+        alert(
+            "Password must contain at least 6 characters."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Password changed successfully!"
+    );
+
+}
+
+
+/* VIEW SESSIONS */
+
+function viewSessions() {
+
+    alert(
+
+        "ACTIVE SESSIONS\n\n" +
+
+        "1. Chrome - Windows PC\n" +
+        "Location: Hyderabad\n" +
+        "Status: Current Session\n\n" +
+
+        "2. Chrome - Android\n" +
+        "Location: Hyderabad\n" +
+        "Status: Active"
+
+    );
+
+}
+
+
+/* SIGN OUT ALL */
+
+function signOutAll() {
+
+    if (
+        confirm(
+            "Are you sure you want to sign out from all other devices?"
+        )
+    ) {
+
+        alert(
+            "All other sessions have been signed out."
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

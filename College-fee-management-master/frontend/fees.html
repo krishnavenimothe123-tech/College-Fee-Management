@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fee Structure | CampusPay</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        /* PAGE */
+
+        .fee-page {
+            padding: 30px;
+        }
+
+
+        .fee-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+
+        .fee-header h1 {
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+
+        .fee-header p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+
+        /* BUTTONS */
+
+        .fee-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+
+        .primary-btn {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+
+        .secondary-btn {
+            border: 1px solid #d0d5dd;
+            background: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+
+        /* STATISTICS */
+
+        .fee-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+
+        .fee-stat {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+
+        .fee-stat p {
+            color: #667085;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+
+        .fee-stat h2 {
+            font-size: 23px;
+        }
+
+
+        /* MAIN CARD */
+
+        .fee-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+
+        .fee-card-header {
+            padding: 20px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .fee-card-header h3 {
+            font-size: 16px;
+        }
+
+
+        .fee-card-header p {
+            color: #98a2b3;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+
+        /* FILTERS */
+
+        .fee-filters {
+            display: flex;
+            gap: 8px;
+        }
+
+
+        .fee-filters input,
+        .fee-filters select {
+
+            padding: 9px 11px;
+
+            border: 1px solid #d0d5dd;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 11px;
+
+        }
+
+
+        /* TABLE */
+
+        .fee-table-wrapper {
+            overflow-x: auto;
+        }
+
+
+        .fee-table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 1200px;
+        }
+
+
+        .fee-table th {
+
+            background: #f9fafb;
+
+            color: #667085;
+
+            font-size: 10px;
+
+            text-align: left;
+
+            padding: 13px 15px;
+
+            border-top: 1px solid #eaecf0;
+
+            border-bottom: 1px solid #eaecf0;
+
+        }
+
+
+        .fee-table td {
+
+            padding: 14px 15px;
+
+            font-size: 11px;
+
+            border-bottom: 1px solid #f2f4f7;
+
+        }
+
+
+        .fee-name {
+
+            font-weight: 600;
+
+        }
+
+
+        .fee-sub {
+
+            display: block;
+
+            color: #98a2b3;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+
+        }
+
+
+        .total-fee {
+
+            font-weight: bold;
+
+            color: #4f46e5;
+
+        }
+
+
+        .action-btn {
+
+            border: none;
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            margin-right: 4px;
+
+            background: #f2f4f7;
+
+        }
+
+
+        .action-btn:hover {
+
+            background: #e4e7ec;
+
+        }
+
+
+        /* MODAL */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0,0,0,.5);
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            z-index: 1000;
+
+        }
+
+
+        .modal-content {
+
+            background: white;
+
+            width: 700px;
+
+            max-width: 100%;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            border-radius: 12px;
+
+            padding: 25px;
+
+        }
+
+
+        .modal-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .modal-header h2 {
+
+            font-size: 18px;
+
+        }
+
+
+        .close-btn {
+
+            border: none;
+
+            background: none;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* FORM */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .form-group.full {
+
+            grid-column: 1 / -1;
+
+        }
+
+
+        .form-group label {
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .form-group input,
+
+        .form-group select {
+
+            padding: 10px;
+
+            border: 1px solid #d0d5dd;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 12px;
+
+        }
+
+
+        .modal-footer {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 20px;
+
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+
+            .fee-stats {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+            .fee-card-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .fee-page {
+
+                padding: 15px;
+
+            }
+
+            .fee-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+            }
+
+            .fee-stats {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .form-group.full {
+
+                grid-column: auto;
+
+            }
+
+            .fee-filters {
+
+                flex-direction: column;
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+    <script src="js/auth.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <div>
+
+            <h2>CampusPay</h2>
+
+            <small>Fee Management</small>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <p class="menu-title">MAIN</p>
+
+        <a href="index.html">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="students.html">
+
+            <i class="fa-solid fa-users"></i>
+
+            Students
+
+        </a>
+
+
+        <p class="menu-title">
+            FEE MANAGEMENT
+        </p>
+
+
+        <a href="fees.html" class="active">
+
+            <i class="fa-solid fa-money-bill"></i>
+
+            Fee Structure
+
+        </a>
+
+
+        <a href="payments.html">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            Payments
+
+        </a>
+
+
+        <a href="invoices.html">
+
+            <i class="fa-solid fa-file-invoice"></i>
+
+            Invoices
+
+        </a>
+
+
+        <a href="receipts.html">
+
+            <i class="fa-solid fa-receipt"></i>
+
+            Receipts
+
+        </a>
+
+
+        <a href="scholarships.html">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            Scholarships
+
+        </a>
+
+
+        <a href="installments.html">
+
+            <i class="fa-solid fa-calendar"></i>
+
+            Installments
+
+        </a>
+
+
+        <a href="refunds.html">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Refunds
+
+        </a>
+
+
+        <p class="menu-title">
+            MONITORING
+        </p>
+
+
+        <a href="reminders.html">
+
+            <i class="fa-solid fa-bell"></i>
+
+            Reminders
+
+        </a>
+
+
+        <p class="menu-title">
+            REPORTS
+        </p>
+
+
+        <a href="reports.html">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Reports
+
+        </a>
+
+
+        <p class="menu-title">
+            SYSTEM
+        </p>
+
+
+        <a href="settings.html">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="search">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search fee structure...">
+
+        </div>
+
+
+        <div class="admin">
+
+            <i class="fa-regular fa-bell"></i>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <small>
+                        Finance Office
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE -->
+
+    <div class="fee-page">
+
+
+        <!-- HEADER -->
+
+        <div class="fee-header">
+
+            <div>
+
+                <h1>
+                    Fee Structure
+                </h1>
+
+                <p>
+                    Configure and manage college fee structures.
+                </p>
+
+            </div>
+
+
+            <div class="fee-actions">
+
+                <button
+                    class="secondary-btn">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Export
+
+                </button>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="openFeeModal()">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Fee Structure
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="fee-stats">
+
+
+            <div class="fee-stat">
+
+                <p>
+                    Active Fee Structures
+                </p>
+
+                <h2>
+                    24
+                </h2>
+
+            </div>
+
+
+            <div class="fee-stat">
+
+                <p>
+                    Total Tuition Fees
+                </p>
+
+                <h2>
+                    ₹4.85 Cr
+                </h2>
+
+            </div>
+
+
+            <div class="fee-stat">
+
+                <p>
+                    Academic Year
+                </p>
+
+                <h2>
+                    2026-27
+                </h2>
+
+            </div>
+
+
+            <div class="fee-stat">
+
+                <p>
+                    Departments
+                </p>
+
+                <h2>
+                    8
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="fee-card">
+
+
+            <div class="fee-card-header">
+
+                <div>
+
+                    <h3>
+                        Fee Structures
+                    </h3>
+
+                    <p>
+                        Fee details by department and semester
+                    </p>
+
+                </div>
+
+
+                <div class="fee-filters">
+
+                    <input
+                        type="text"
+                        id="feeSearch"
+                        placeholder="Search..."
+                        onkeyup="searchFees()">
+
+
+                    <select
+                        id="feeDepartment"
+                        onchange="filterFees()">
+
+                        <option value="all">
+                            All Departments
+                        </option>
+
+                        <option value="CSE">
+                            CSE
+                        </option>
+
+                        <option value="Cyber Security">
+                            Cyber Security
+                        </option>
+
+                        <option value="ECE">
+                            ECE
+                        </option>
+
+                        <option value="Mechanical">
+                            Mechanical
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="feeSemester"
+                        onchange="filterFees()">
+
+                        <option value="all">
+                            All Semesters
+                        </option>
+
+                        <option value="II">
+                            II
+                        </option>
+
+                        <option value="IV">
+                            IV
+                        </option>
+
+                        <option value="VI">
+                            VI
+                        </option>
+
+                        <option value="VIII">
+                            VIII
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="fee-table-wrapper">
+
+
+                <table class="fee-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DEPARTMENT
+                            </th>
+
+                            <th>
+                                COURSE
+                            </th>
+
+                            <th>
+                                YEAR
+                            </th>
+
+                            <th>
+                                SEM
+                            </th>
+
+                            <th>
+                                TUITION
+                            </th>
+
+                            <th>
+                                EXAM
+                            </th>
+
+                            <th>
+                                LIBRARY
+                            </th>
+
+                            <th>
+                                LAB
+                            </th>
+
+                            <th>
+                                OTHER
+                            </th>
+
+                            <th>
+                                TOTAL
+                            </th>
+
+                            <th>
+                                ACTION
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="feeTableBody">
+
+
+                        <!-- ROW 1 -->
+
+                        <tr
+                            data-department="Cyber Security"
+                            data-semester="VI">
+
+                            <td>
+
+                                <span class="fee-name">
+                                    Cyber Security
+                                </span>
+
+                            </td>
+
+                            <td>
+                                B.Tech
+                            </td>
+
+                            <td>
+                                3rd Year
+                            </td>
+
+                            <td>
+                                VI
+                            </td>
+
+                            <td>
+                                ₹95,000
+                            </td>
+
+                            <td>
+                                ₹2,500
+                            </td>
+
+                            <td>
+                                ₹1,500
+                            </td>
+
+                            <td>
+                                ₹4,000
+                            </td>
+
+                            <td>
+                                ₹3,000
+                            </td>
+
+                            <td class="total-fee">
+                                ₹1,06,000
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="editFee(this)">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteFee(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 2 -->
+
+                        <tr
+                            data-department="CSE"
+                            data-semester="VI">
+
+                            <td>
+
+                                <span class="fee-name">
+                                    Computer Science
+                                </span>
+
+                            </td>
+
+                            <td>
+                                B.Tech
+                            </td>
+
+                            <td>
+                                3rd Year
+                            </td>
+
+                            <td>
+                                VI
+                            </td>
+
+                            <td>
+                                ₹90,000
+                            </td>
+
+                            <td>
+                                ₹2,500
+                            </td>
+
+                            <td>
+                                ₹1,500
+                            </td>
+
+                            <td>
+                                ₹4,000
+                            </td>
+
+                            <td>
+                                ₹3,000
+                            </td>
+
+                            <td class="total-fee">
+                                ₹1,01,000
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="editFee(this)">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteFee(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 3 -->
+
+                        <tr
+                            data-department="ECE"
+                            data-semester="IV">
+
+                            <td>
+
+                                <span class="fee-name">
+                                    Electronics & Communication
+                                </span>
+
+                            </td>
+
+                            <td>
+                                B.Tech
+                            </td>
+
+                            <td>
+                                2nd Year
+                            </td>
+
+                            <td>
+                                IV
+                            </td>
+
+                            <td>
+                                ₹88,000
+                            </td>
+
+                            <td>
+                                ₹2,500
+                            </td>
+
+                            <td>
+                                ₹1,500
+                            </td>
+
+                            <td>
+                                ₹3,500
+                            </td>
+
+                            <td>
+                                ₹3,000
+                            </td>
+
+                            <td class="total-fee">
+                                ₹98,500
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="editFee(this)">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteFee(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADD FEE MODAL -->
+
+<div
+    class="modal"
+    id="feeModal">
+
+
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Add Fee Structure
+            </h2>
+
+
+            <button
+                class="close-btn"
+                onclick="closeFeeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="feeForm"
+            onsubmit="saveFee(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <select
+                        id="feeDepartmentInput"
+                        required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option>
+                            CSE
+                        </option>
+
+                        <option>
+                            Cyber Security
+                        </option>
+
+                        <option>
+                            ECE
+                        </option>
+
+                        <option>
+                            Mechanical
+                        </option>
+
+                        <option>
+                            Civil
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Course
+                    </label>
+
+                    <input
+                        type="text"
+                        id="feeCourse"
+                        placeholder="B.Tech"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Academic Year
+                    </label>
+
+                    <select
+                        id="academicYear">
+
+                        <option>
+                            2026-27
+                        </option>
+
+                        <option>
+                            2027-28
+                        </option>
+
+                        <option>
+                            2028-29
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Semester
+                    </label>
+
+                    <select
+                        id="feeSemesterInput">
+
+                        <option>
+                            I
+                        </option>
+
+                        <option>
+                            II
+                        </option>
+
+                        <option>
+                            III
+                        </option>
+
+                        <option>
+                            IV
+                        </option>
+
+                        <option>
+                            V
+                        </option>
+
+                        <option>
+                            VI
+                        </option>
+
+                        <option>
+                            VII
+                        </option>
+
+                        <option>
+                            VIII
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Tuition Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="tuitionFee"
+                        value="0"
+                        min="0"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Admission Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="admissionFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Examination Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="examFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Library Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="libraryFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Laboratory Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="labFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Hostel Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="hostelFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Transport Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="transportFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Sports Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sportsFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Development Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="developmentFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Other Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="otherFee"
+                        value="0"
+                        min="0">
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeFeeModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Fee Structure
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* OPEN MODAL */
+
+function openFeeModal() {
+
+    document
+        .getElementById("feeModal")
+        .style.display = "flex";
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeFeeModal() {
+
+    document
+        .getElementById("feeModal")
+        .style.display = "none";
+
+}
+
+
+/* SAVE FEE */
+
+function saveFee(event) {
+
+    event.preventDefault();
+
+
+    const department =
+        document
+        .getElementById("feeDepartmentInput")
+        .value;
+
+
+    const course =
+        document
+        .getElementById("feeCourse")
+        .value;
+
+
+    const semester =
+        document
+        .getElementById("feeSemesterInput")
+        .value;
+
+
+    const tuition =
+        Number(
+            document
+            .getElementById("tuitionFee")
+            .value
+        );
+
+
+    const admission =
+        Number(
+            document
+            .getElementById("admissionFee")
+            .value
+        );
+
+
+    const exam =
+        Number(
+            document
+            .getElementById("examFee")
+            .value
+        );
+
+
+    const library =
+        Number(
+            document
+            .getElementById("libraryFee")
+            .value
+        );
+
+
+    const lab =
+        Number(
+            document
+            .getElementById("labFee")
+            .value
+        );
+
+
+    const hostel =
+        Number(
+            document
+            .getElementById("hostelFee")
+            .value
+        );
+
+
+    const transport =
+        Number(
+            document
+            .getElementById("transportFee")
+            .value
+        );
+
+
+    const sports =
+        Number(
+            document
+            .getElementById("sportsFee")
+            .value
+        );
+
+
+    const development =
+        Number(
+            document
+            .getElementById("developmentFee")
+            .value
+        );
+
+
+    const other =
+        Number(
+            document
+            .getElementById("otherFee")
+            .value
+        );
+
+
+    const total =
+        tuition +
+        admission +
+        exam +
+        library +
+        lab +
+        hostel +
+        transport +
+        sports +
+        development +
+        other;
+
+
+    const yearMap = {
+
+        "I": "1st Year",
+
+        "II": "1st Year",
+
+        "III": "2nd Year",
+
+        "IV": "2nd Year",
+
+        "V": "3rd Year",
+
+        "VI": "3rd Year",
+
+        "VII": "4th Year",
+
+        "VIII": "4th Year"
+
+    };
+
+
+    const year =
+        yearMap[semester];
+
+
+    const row =
+        document.createElement("tr");
+
+
+    row.setAttribute(
+        "data-department",
+        department
+    );
+
+
+    row.setAttribute(
+        "data-semester",
+        semester
+    );
+
+
+    row.innerHTML = `
+
+        <td>
+
+            <span class="fee-name">
+                ${department}
+            </span>
+
+        </td>
+
+
+        <td>
+            ${course}
+        </td>
+
+
+        <td>
+            ${year}
+        </td>
+
+
+        <td>
+            ${semester}
+        </td>
+
+
+        <td>
+            ₹${tuition.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ₹${exam.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ₹${library.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ₹${lab.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ₹${other.toLocaleString("en-IN")}
+        </td>
+
+
+        <td class="total-fee">
+            ₹${total.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+
+            <button
+                class="action-btn"
+                onclick="editFee(this)">
+
+                <i class="fa-solid fa-pen"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="deleteFee(this)">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </td>
+
+    `;
+
+
+    document
+        .getElementById("feeTableBody")
+        .appendChild(row);
+
+
+    document
+        .getElementById("feeForm")
+        .reset();
+
+
+    closeFeeModal();
+
+
+    alert(
+        "Fee structure added successfully!"
+    );
+
+}
+
+
+/* SEARCH */
+
+function searchFees() {
+
+    const search =
+        document
+        .getElementById("feeSearch")
+        .value
+        .toLowerCase();
+
+
+    const rows =
+        document.querySelectorAll(
+            "#feeTableBody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        const text =
+            row.innerText.toLowerCase();
+
+
+        row.style.display =
+            text.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* FILTER */
+
+function filterFees() {
+
+    const department =
+        document
+        .getElementById("feeDepartment")
+        .value;
+
+
+    const semester =
+        document
+        .getElementById("feeSemester")
+        .value;
+
+
+    const rows =
+        document.querySelectorAll(
+            "#feeTableBody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        const rowDepartment =
+            row.getAttribute(
+                "data-department"
+            );
+
+
+        const rowSemester =
+            row.getAttribute(
+                "data-semester"
+            );
+
+
+        const departmentMatch =
+            department === "all" ||
+            department === rowDepartment;
+
+
+        const semesterMatch =
+            semester === "all" ||
+            semester === rowSemester;
+
+
+        row.style.display =
+            departmentMatch &&
+            semesterMatch
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* EDIT */
+
+function editFee(button) {
+
+    alert(
+        "Fee structure editing will be connected to the database in the next stage."
+    );
+
+}
+
+
+/* DELETE */
+
+function deleteFee(button) {
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to delete this fee structure?"
+        );
+
+
+    if (confirmation) {
+
+        button
+            .closest("tr")
+            .remove();
+
+        alert(
+            "Fee structure deleted successfully."
+        );
+
+    }
+
+}
+
+
+/* CLOSE MODAL */
+
+window.onclick = function(event) {
+
+    const modal =
+        document.getElementById("feeModal");
+
+
+    if (event.target === modal) {
+
+        closeFeeModal();
+
+    }
+
+};
+
+</script>
+
+
+</body>
+
+</html>

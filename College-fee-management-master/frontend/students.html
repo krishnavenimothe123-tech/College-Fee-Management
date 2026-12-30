@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Students | CampusPay</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        .student-page {
+            padding: 30px;
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .student-header h1 {
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        .student-header p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .secondary-btn {
+            border: 1px solid #d0d5dd;
+            background: white;
+            padding: 11px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .student-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .student-stat {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .student-stat p {
+            color: #667085;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .student-stat h2 {
+            font-size: 23px;
+        }
+
+        .student-table-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .student-table-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .student-table-header h3 {
+            font-size: 16px;
+        }
+
+        .student-table-header p {
+            color: #98a2b3;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 9px 11px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .student-table th {
+            background: #f9fafb;
+            color: #667085;
+            font-size: 10px;
+            text-align: left;
+            padding: 13px 18px;
+            border-top: 1px solid #eaecf0;
+            border-bottom: 1px solid #eaecf0;
+        }
+
+        .student-table td {
+            padding: 14px 18px;
+            font-size: 11px;
+            border-bottom: 1px solid #f2f4f7;
+        }
+
+        .student-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 10px;
+        }
+
+        .student-name strong {
+            display: block;
+        }
+
+        .student-name small {
+            color: #98a2b3;
+            font-size: 9px;
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-overdue {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .action-btn {
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 4px;
+            background: #f2f4f7;
+        }
+
+        .action-btn:hover {
+            background: #e4e7ec;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 650px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+        .close-btn {
+            border: none;
+            background: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 1000px) {
+
+            .student-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .student-table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .student-page {
+                padding: 15px;
+            }
+
+            .student-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .student-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+    <script src="js/auth.js"></script>
+ 
+</head>
+
+<!-- ADD STUDENT MODAL -->
+
+<div
+    id="studentModal"
+    class="student-modal">
+
+    <div class="student-modal-content">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    Add Student
+                </h2>
+
+                <p>
+                    Enter student information
+                </p>
+
+            </div>
+
+            <button
+                onclick="closeStudentModal()"
+                class="close-btn">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="student-form">
+
+
+            <div class="form-group">
+
+                <label>
+                    Student Name
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Roll Number
+                </label>
+
+                <input
+                    type="text"
+                    id="rollNumber"
+                    placeholder="Enter roll number">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="studentEmail"
+                    placeholder="Enter email">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Phone
+                </label>
+
+                <input
+                    type="text"
+                    id="studentPhone"
+                    placeholder="Enter phone number">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Department
+                </label>
+
+                <select id="studentDepartment">
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    <option>
+                        Computer Science
+                    </option>
+
+                    <option>
+                        Cyber Security
+                    </option>
+
+                    <option>
+                        Electronics
+                    </option>
+
+                    <option>
+                        Mechanical
+                    </option>
+
+                    <option>
+                        Civil
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Year
+                </label>
+
+                <select id="studentYear">
+
+                    <option value="">
+                        Select Year
+                    </option>
+
+                    <option>
+                        1st Year
+                    </option>
+
+                    <option>
+                        2nd Year
+                    </option>
+
+                    <option>
+                        3rd Year
+                    </option>
+
+                    <option>
+                        4th Year
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                class="secondary-btn"
+                onclick="closeStudentModal()">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                id="saveStudentButton"
+                class="primary-btn"
+                onclick="addStudent()">
+
+                Add Student
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <div>
+            <h2>CampusPay</h2>
+            <small>Fee Management</small>
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <p class="menu-title">MAIN</p>
+
+        <a href="index.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="students.html" class="active">
+            <i class="fa-solid fa-users"></i>
+            Students
+        </a>
+
+
+        <p class="menu-title">FEE MANAGEMENT</p>
+
+        <a href="fees.html">
+            <i class="fa-solid fa-money-bill"></i>
+            Fee Structure
+        </a>
+
+        <a href="payments.html">
+            <i class="fa-solid fa-credit-card"></i>
+            Payments
+        </a>
+
+        <a href="invoices.html">
+            <i class="fa-solid fa-file-invoice"></i>
+            Invoices
+        </a>
+
+        <a href="receipts.html">
+            <i class="fa-solid fa-receipt"></i>
+            Receipts
+        </a>
+
+        <a href="scholarships.html">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Scholarships
+        </a>
+
+        <a href="installments.html">
+            <i class="fa-solid fa-calendar"></i>
+            Installments
+        </a>
+
+        <a href="refunds.html">
+            <i class="fa-solid fa-rotate-left"></i>
+            Refunds
+        </a>
+
+
+        <p class="menu-title">MONITORING</p>
+
+        <a href="reminders.html">
+            <i class="fa-solid fa-bell"></i>
+            Reminders
+        </a>
+
+
+        <p class="menu-title">REPORTS</p>
+
+        <a href="reports.html">
+            <i class="fa-solid fa-chart-column"></i>
+            Reports
+        </a>
+
+
+        <p class="menu-title">SYSTEM</p>
+
+        <a href="settings.html">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="search">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search students...">
+
+        </div>
+
+
+        <div class="admin">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div>
+
+                    <strong>Admin</strong>
+
+                    <small>
+                        Finance Office
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE -->
+
+    <div class="student-page">
+
+
+        <!-- HEADER -->
+
+        <div class="student-header">
+
+            <div>
+
+                <h1>Student Management</h1>
+
+                <p>
+                    Manage student information and fee accounts.
+                </p>
+
+            </div>
+
+
+            <div class="student-actions">
+
+                <button class="secondary-btn">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Export
+
+                </button>
+
+
+                <button class="primary-btn"
+                        onclick="openAddStudent()">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Add Student
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="student-stats">
+
+
+            <div class="student-stat">
+
+                <p>Total Students</p>
+
+                <h2 id="totalStudents">
+                    4,396
+                </h2>
+
+            </div>
+
+
+            <div class="student-stat">
+
+                <p>Active Students</p>
+
+                <h2>
+                    4,112
+                </h2>
+
+            </div>
+
+
+            <div class="student-stat">
+
+                <p>Fee Pending</p>
+
+                <h2>
+                    284
+                </h2>
+
+            </div>
+
+
+            <div class="student-stat">
+
+                <p>Fee Paid</p>
+
+                <h2>
+                    3,842
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="student-table-card">
+
+
+            <div class="student-table-header">
+
+                <div>
+
+                    <h3>
+                        All Students
+                    </h3>
+
+                    <p>
+                        Student records and fee status
+                    </p>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search student..."
+                        onkeyup="searchStudents()">
+
+
+                    <select
+                        id="departmentFilter"
+                        onchange="filterStudents()">
+
+                        <option value="all">
+                            All Departments
+                        </option>
+
+                        <option value="CSE">
+                            CSE
+                        </option>
+
+                        <option value="Cyber Security">
+                            Cyber Security
+                        </option>
+
+                        <option value="ECE">
+                            ECE
+                        </option>
+
+                        <option value="Mechanical">
+                            Mechanical
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="statusFilter"
+                        onchange="filterStudents()">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Overdue">
+                            Overdue
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div style="overflow-x:auto;">
+
+
+                <table class="student-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>STUDENT</th>
+
+                            <th>DEPARTMENT</th>
+
+                            <th>YEAR</th>
+
+                            <th>SEMESTER</th>
+
+                            <th>TOTAL FEE</th>
+
+                            <th>PAID</th>
+
+                            <th>BALANCE</th>
+
+                            <th>STATUS</th>
+
+                            <th>ACTION</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentTableBody">
+
+
+                        <tr
+                            data-department="Cyber Security"
+                            data-status="Paid">
+
+                            <td>
+
+                                <div class="student-name">
+
+                                    <div class="student-avatar">
+                                        NT
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Neha Tabassum
+                                        </strong>
+
+                                        <small>
+                                            STU20260041
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                Cyber Security
+                            </td>
+
+
+                            <td>
+                                3rd Year
+                            </td>
+
+
+                            <td>
+                                VI
+                            </td>
+
+
+                            <td>
+                                ₹1,20,000
+                            </td>
+
+
+                            <td>
+                                ₹1,20,000
+                            </td>
+
+
+                            <td>
+                                ₹0
+                            </td>
+
+
+                            <td>
+
+                                <span class="status status-active">
+                                    Paid
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewStudent('Neha Tabassum')">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="editStudent('Neha Tabassum')">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteStudent(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr
+                            data-department="CSE"
+                            data-status="Pending">
+
+                            <td>
+
+                                <div class="student-name">
+
+                                    <div class="student-avatar">
+                                        AR
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Anand
+                                        </strong>
+
+                                        <small>
+                                            STU20260108
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                CSE
+                            </td>
+
+
+                            <td>
+                                3rd Year
+                            </td>
+
+
+                            <td>
+                                VI
+                            </td>
+
+
+                            <td>
+                                ₹1,18,000
+                            </td>
+
+
+                            <td>
+                                ₹80,000
+                            </td>
+
+
+                            <td>
+                                ₹38,000
+                            </td>
+
+
+                            <td>
+
+                                <span class="status status-pending">
+                                    Pending
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewStudent('Anand')">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="editStudent('Anand')">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteStudent(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr
+                            data-department="ECE"
+                            data-status="Overdue">
+
+                            <td>
+
+                                <div class="student-name">
+
+                                    <div class="student-avatar">
+                                        SK
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Mohammad Yusuf
+                                        </strong>
+
+                                        <small>
+                                            STU20260077
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                ECE
+                            </td>
+
+
+                            <td>
+                                2nd Year
+                            </td>
+
+
+                            <td>
+                                IV
+                            </td>
+
+
+                            <td>
+                                ₹1,10,000
+                            </td>
+
+
+                            <td>
+                                ₹65,000
+                            </td>
+
+
+                            <td>
+                                ₹45,000
+                            </td>
+
+
+                            <td>
+
+                                <span class="status status-overdue">
+                                    Overdue
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewStudent('Mohammad Yusuf')">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="editStudent('Mohammad Yusuf')">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteStudent(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADD STUDENT MODAL -->
+
+<div class="modal" id="studentModal">
+
+
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+
+            <h2>Add New Student</h2>
+
+            <button
+                class="close-btn"
+                onclick="closeStudentModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form id="studentForm"
+              onsubmit="saveStudent(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="STU20260001"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter full name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        placeholder="student@gmail.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="studentPhone"
+                        placeholder="9876543210"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Gender
+                    </label>
+
+                    <select id="studentGender">
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option>
+                            Female
+                        </option>
+
+                        <option>
+                            Male
+                        </option>
+
+                        <option>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="date"
+                        id="studentDob">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <select
+                        id="studentDepartment"
+                        required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option>
+                            CSE
+                        </option>
+
+                        <option>
+                            Cyber Security
+                        </option>
+
+                        <option>
+                            ECE
+                        </option>
+
+                        <option>
+                            Mechanical
+                        </option>
+
+                        <option>
+                            Civil
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Course
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentCourse"
+                        placeholder="B.Tech">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Year
+                    </label>
+
+                    <select id="studentYear">
+
+                        <option>
+                            1st Year
+                        </option>
+
+                        <option>
+                            2nd Year
+                        </option>
+
+                        <option>
+                            3rd Year
+                        </option>
+
+                        <option>
+                            4th Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Semester
+                    </label>
+
+                    <select id="studentSemester">
+
+                        <option>
+                            I
+                        </option>
+
+                        <option>
+                            II
+                        </option>
+
+                        <option>
+                            III
+                        </option>
+
+                        <option>
+                            IV
+                        </option>
+
+                        <option>
+                            V
+                        </option>
+
+                        <option>
+                            VI
+                        </option>
+
+                        <option>
+                            VII
+                        </option>
+
+                        <option>
+                            VIII
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Total Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="totalFee"
+                        placeholder="120000"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Paid Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="paidFee"
+                        placeholder="0"
+                        value="0">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentAddress"
+                        placeholder="Enter student's address">
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeStudentModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Student
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* OPEN MODAL */
+
+function openAddStudent() {
+
+    document.getElementById("studentModal")
+        .style.display = "flex";
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeStudentModal() {
+
+    document.getElementById("studentModal")
+        .style.display = "none";
+
+}
+
+
+/* SAVE STUDENT */
+
+function saveStudent(event) {
+
+    event.preventDefault();
+
+
+    const id =
+        document.getElementById("studentId").value;
+
+    const name =
+        document.getElementById("studentName").value;
+
+    const department =
+        document.getElementById("studentDepartment").value;
+
+    const year =
+        document.getElementById("studentYear").value;
+
+    const semester =
+        document.getElementById("studentSemester").value;
+
+    const totalFee =
+        Number(document.getElementById("totalFee").value);
+
+    const paidFee =
+        Number(document.getElementById("paidFee").value);
+
+
+    const balance =
+        totalFee - paidFee;
+
+
+    let status = "Paid";
+
+    if (balance > 0 && paidFee > 0) {
+
+        status = "Pending";
+
+    }
+
+    if (paidFee === 0) {
+
+        status = "Overdue";
+
+    }
+
+
+    const initials =
+        name
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0,2)
+        .toUpperCase();
+
+
+    const row =
+        document.createElement("tr");
+
+
+    row.setAttribute(
+        "data-department",
+        department
+    );
+
+
+    row.setAttribute(
+        "data-status",
+        status
+    );
+
+
+    let statusClass = "status-active";
+
+    if (status === "Pending") {
+
+        statusClass = "status-pending";
+
+    }
+
+    if (status === "Overdue") {
+
+        statusClass = "status-overdue";
+
+    }
+
+
+    row.innerHTML = `
+
+        <td>
+
+            <div class="student-name">
+
+                <div class="student-avatar">
+                    ${initials}
+                </div>
+
+                <div>
+
+                    <strong>
+                        ${name}
+                    </strong>
+
+                    <small>
+                        ${id}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </td>
+
+
+        <td>
+            ${department}
+        </td>
+
+
+        <td>
+            ${year}
+        </td>
+
+
+        <td>
+            ${semester}
+        </td>
+
+
+        <td>
+            ₹${totalFee.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ₹${paidFee.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+            ₹${balance.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+
+            <span class="status ${statusClass}">
+                ${status}
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <button
+                class="action-btn"
+                onclick="viewStudent('${name}')">
+
+                <i class="fa-solid fa-eye"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="editStudent('${name}')">
+
+                <i class="fa-solid fa-pen"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="deleteStudent(this)">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </td>
+
+    `;
+
+
+    document
+        .getElementById("studentTableBody")
+        .appendChild(row);
+
+
+    document
+        .getElementById("studentForm")
+        .reset();
+
+
+    closeStudentModal();
+
+
+    alert(
+        "Student added successfully!"
+    );
+
+}
+
+
+/* SEARCH */
+
+function searchStudents() {
+
+    const search =
+        document
+        .getElementById("studentSearch")
+        .value
+        .toLowerCase();
+
+
+    const rows =
+        document
+        .querySelectorAll(
+            "#studentTableBody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        const text =
+            row.innerText.toLowerCase();
+
+
+        row.style.display =
+            text.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* FILTER */
+
+function filterStudents() {
+
+    const department =
+        document
+        .getElementById("departmentFilter")
+        .value;
+
+
+    const status =
+        document
+        .getElementById("statusFilter")
+        .value;
+
+
+    const rows =
+        document
+        .querySelectorAll(
+            "#studentTableBody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        const rowDepartment =
+            row.getAttribute(
+                "data-department"
+            );
+
+
+        const rowStatus =
+            row.getAttribute(
+                "data-status"
+            );
+
+
+        const departmentMatch =
+            department === "all" ||
+            department === rowDepartment;
+
+
+        const statusMatch =
+            status === "all" ||
+            status === rowStatus;
+
+
+        row.style.display =
+            departmentMatch &&
+            statusMatch
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* VIEW */
+
+function viewStudent(name) {
+
+    alert(
+        "Opening profile for " + name
+    );
+
+}
+
+
+/* EDIT */
+
+function editStudent(name) {
+
+    alert(
+        "Edit student: " + name
+    );
+
+}
+
+
+/* DELETE */
+
+function deleteStudent(button) {
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to delete this student?"
+        );
+
+
+    if (confirmation) {
+
+        button
+            .closest("tr")
+            .remove();
+
+        alert(
+            "Student deleted successfully."
+        );
+
+    }
+
+}
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+window.onclick = function(event) {
+
+    const modal =
+        document.getElementById(
+            "studentModal"
+        );
+
+
+    if (event.target === modal) {
+
+        closeStudentModal();
+
+    }
+
+};
+
+</script>
+
+
+</body>
+
+</html>

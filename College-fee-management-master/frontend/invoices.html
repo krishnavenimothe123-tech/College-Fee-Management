@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Invoices | CampusPay</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        .invoice-page {
+            padding: 30px;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .invoice-header h1 {
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        .invoice-header p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .invoice-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .secondary-btn {
+            border: 1px solid #d0d5dd;
+            background: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+
+        /* STATISTICS */
+
+        .invoice-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .invoice-stat {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .invoice-stat p {
+            color: #667085;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .invoice-stat h2 {
+            font-size: 22px;
+        }
+
+        .invoice-stat small {
+            display: block;
+            margin-top: 5px;
+            color: #98a2b3;
+        }
+
+
+        /* CARD */
+
+        .invoice-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .invoice-card-header {
+            padding: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .invoice-card-header h3 {
+            font-size: 16px;
+        }
+
+        .invoice-card-header p {
+            color: #98a2b3;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+
+        /* FILTERS */
+
+        .invoice-filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .invoice-filters input,
+        .invoice-filters select {
+
+            padding: 9px 11px;
+
+            border: 1px solid #d0d5dd;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 11px;
+        }
+
+
+        /* TABLE */
+
+        .invoice-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        .invoice-table th {
+
+            background: #f9fafb;
+
+            color: #667085;
+
+            font-size: 10px;
+
+            text-align: left;
+
+            padding: 13px 15px;
+
+            border-top: 1px solid #eaecf0;
+            border-bottom: 1px solid #eaecf0;
+        }
+
+        .invoice-table td {
+
+            padding: 14px 15px;
+
+            font-size: 11px;
+
+            border-bottom: 1px solid #f2f4f7;
+        }
+
+
+        .invoice-number {
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+
+        .student-name {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+
+        .student-avatar {
+
+            width: 34px;
+            height: 34px;
+
+            border-radius: 50%;
+
+            background: #e0e7ff;
+
+            color: #4338ca;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            font-weight: bold;
+
+            font-size: 10px;
+        }
+
+
+        .student-name strong {
+            display: block;
+        }
+
+
+        .student-name small {
+
+            display: block;
+
+            color: #98a2b3;
+
+            font-size: 9px;
+
+            margin-top: 2px;
+        }
+
+
+        .amount {
+            font-weight: 700;
+        }
+
+
+        .balance {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+
+        /* STATUS */
+
+        .status {
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+
+        .status-paid {
+
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+
+        .status-pending {
+
+            background: #fef3c7;
+
+            color: #b45309;
+        }
+
+
+        .status-overdue {
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+        }
+
+
+        /* ACTION */
+
+        .action-btn {
+
+            border: none;
+
+            width: 30px;
+            height: 30px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            margin-right: 4px;
+
+            background: #f2f4f7;
+        }
+
+
+        .action-btn:hover {
+            background: #e4e7ec;
+        }
+
+
+        /* MODAL */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0,0,0,.5);
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            z-index: 1000;
+        }
+
+
+        .modal-content {
+
+            background: white;
+
+            width: 650px;
+
+            max-width: 100%;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            border-radius: 12px;
+
+            padding: 25px;
+        }
+
+
+        .modal-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+
+        .close-btn {
+
+            border: none;
+
+            background: none;
+
+            font-size: 22px;
+
+            cursor: pointer;
+        }
+
+
+        /* FORM */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group.full {
+
+            grid-column: 1 / -1;
+        }
+
+
+        .form-group label {
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-bottom: 6px;
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            padding: 10px;
+
+            border: 1px solid #d0d5dd;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+
+        .modal-footer {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+
+            .invoice-stats {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+            .invoice-card-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .invoice-page {
+
+                padding: 15px;
+
+            }
+
+            .invoice-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+            }
+
+            .invoice-stats {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .form-group.full {
+
+                grid-column: auto;
+
+            }
+
+            .invoice-filters {
+
+                flex-direction: column;
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+    <script src="js/auth.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <div>
+
+            <h2>CampusPay</h2>
+
+            <small>
+                Fee Management
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+
+        <p class="menu-title">
+            MAIN
+        </p>
+
+
+        <a href="index.html">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="students.html">
+
+            <i class="fa-solid fa-users"></i>
+
+            Students
+
+        </a>
+
+
+        <p class="menu-title">
+            FEE MANAGEMENT
+        </p>
+
+
+        <a href="fees.html">
+
+            <i class="fa-solid fa-money-bill"></i>
+
+            Fee Structure
+
+        </a>
+
+
+        <a href="payments.html">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            Payments
+
+        </a>
+
+
+        <a href="invoices.html"
+           class="active">
+
+            <i class="fa-solid fa-file-invoice"></i>
+
+            Invoices
+
+        </a>
+
+
+        <a href="receipts.html">
+
+            <i class="fa-solid fa-receipt"></i>
+
+            Receipts
+
+        </a>
+
+
+        <a href="scholarships.html">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            Scholarships
+
+        </a>
+
+
+        <a href="installments.html">
+
+            <i class="fa-solid fa-calendar"></i>
+
+            Installments
+
+        </a>
+
+
+        <a href="refunds.html">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Refunds
+
+        </a>
+
+
+        <p class="menu-title">
+            MONITORING
+        </p>
+
+
+        <a href="reminders.html">
+
+            <i class="fa-solid fa-bell"></i>
+
+            Reminders
+
+        </a>
+
+
+        <p class="menu-title">
+            REPORTS
+        </p>
+
+
+        <a href="reports.html">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Reports
+
+        </a>
+
+
+        <p class="menu-title">
+            SYSTEM
+        </p>
+
+
+        <a href="settings.html">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+
+        <div class="search">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search invoices...">
+
+        </div>
+
+
+        <div class="admin">
+
+            <i class="fa-regular fa-bell"></i>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <small>
+                        Finance Office
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE -->
+
+    <div class="invoice-page">
+
+
+        <!-- HEADER -->
+
+        <div class="invoice-header">
+
+
+            <div>
+
+                <h1>
+                    Invoices
+                </h1>
+
+                <p>
+                    Create and manage student fee invoices.
+                </p>
+
+            </div>
+
+
+            <div class="invoice-actions">
+
+
+                <button
+                    class="secondary-btn"
+                    onclick="exportInvoices()">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Export
+
+                </button>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="openInvoiceModal()">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Create Invoice
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="invoice-stats">
+
+
+            <div class="invoice-stat">
+
+                <p>
+                    Total Invoices
+                </p>
+
+                <h2>
+                    2,846
+                </h2>
+
+                <small>
+                    This academic year
+                </small>
+
+            </div>
+
+
+            <div class="invoice-stat">
+
+                <p>
+                    Paid Invoices
+                </p>
+
+                <h2>
+                    2,412
+                </h2>
+
+                <small>
+                    84.7% completed
+                </small>
+
+            </div>
+
+
+            <div class="invoice-stat">
+
+                <p>
+                    Pending
+                </p>
+
+                <h2>
+                    ₹18.65 L
+                </h2>
+
+                <small>
+                    326 invoices
+                </small>
+
+            </div>
+
+
+            <div class="invoice-stat">
+
+                <p>
+                    Overdue
+                </p>
+
+                <h2>
+                    ₹6.42 L
+                </h2>
+
+                <small>
+                    108 invoices
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="invoice-card">
+
+
+            <div class="invoice-card-header">
+
+
+                <div>
+
+                    <h3>
+                        All Invoices
+                    </h3>
+
+                    <p>
+                        Student invoices and payment status
+                    </p>
+
+                </div>
+
+
+                <div class="invoice-filters">
+
+
+                    <input
+                        type="text"
+                        id="invoiceSearch"
+                        placeholder="Search..."
+                        onkeyup="searchInvoices()">
+
+
+                    <select
+                        id="invoiceStatus"
+                        onchange="filterInvoices()">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Overdue">
+                            Overdue
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="invoiceFeeType"
+                        onchange="filterInvoices()">
+
+                        <option value="all">
+                            All Fee Types
+                        </option>
+
+                        <option value="Tuition Fee">
+                            Tuition Fee
+                        </option>
+
+                        <option value="Examination Fee">
+                            Examination Fee
+                        </option>
+
+                        <option value="Hostel Fee">
+                            Hostel Fee
+                        </option>
+
+                        <option value="Transport Fee">
+                            Transport Fee
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="invoice-table-wrapper">
+
+
+                <table class="invoice-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                INVOICE
+                            </th>
+
+                            <th>
+                                STUDENT
+                            </th>
+
+                            <th>
+                                INVOICE DATE
+                            </th>
+
+                            <th>
+                                DUE DATE
+                            </th>
+
+                            <th>
+                                FEE TYPE
+                            </th>
+
+                            <th>
+                                TOTAL
+                            </th>
+
+                            <th>
+                                PAID
+                            </th>
+
+                            <th>
+                                BALANCE
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                ACTION
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="invoiceTableBody">
+
+
+                        <!-- INVOICE 1 -->
+
+                        <tr
+                            data-status="Paid"
+                            data-fee="Tuition Fee">
+
+
+                            <td>
+
+                                <span class="invoice-number">
+                                    INV-2026-00124
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="student-name">
+
+                                    <div class="student-avatar">
+                                        NT
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Neha Tabassum
+                                        </strong>
+
+                                        <small>
+                                            STU20260041
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                01 Aug 2026
+                            </td>
+
+
+                            <td>
+                                15 Aug 2026
+                            </td>
+
+
+                            <td>
+                                Tuition Fee
+                            </td>
+
+
+                            <td class="amount">
+                                ₹60,000
+                            </td>
+
+
+                            <td class="amount">
+                                ₹60,000
+                            </td>
+
+
+                            <td>
+                                ₹0
+                            </td>
+
+
+                            <td>
+
+                                <span
+                                    class="status status-paid">
+
+                                    Paid
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInvoice(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="downloadInvoice(this)">
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInvoice(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- INVOICE 2 -->
+
+                        <tr
+                            data-status="Pending"
+                            data-fee="Tuition Fee">
+
+
+                            <td>
+
+                                <span class="invoice-number">
+                                    INV-2026-00125
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="student-name">
+
+                                    <div class="student-avatar">
+                                        AR
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Arjun Reddy
+                                        </strong>
+
+                                        <small>
+                                            STU20260108
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                01 Aug 2026
+                            </td>
+
+
+                            <td>
+                                20 Aug 2026
+                            </td>
+
+
+                            <td>
+                                Tuition Fee
+                            </td>
+
+
+                            <td class="amount">
+                                ₹80,000
+                            </td>
+
+
+                            <td class="amount">
+                                ₹40,000
+                            </td>
+
+
+                            <td class="balance">
+                                ₹40,000
+                            </td>
+
+
+                            <td>
+
+                                <span
+                                    class="status status-pending">
+
+                                    Pending
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInvoice(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="downloadInvoice(this)">
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInvoice(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- INVOICE 3 -->
+
+                        <tr
+                            data-status="Overdue"
+                            data-fee="Hostel Fee">
+
+
+                            <td>
+
+                                <span class="invoice-number">
+                                    INV-2026-00126
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="student-name">
+
+                                    <div class="student-avatar">
+                                        SK
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Saima Khan
+                                        </strong>
+
+                                        <small>
+                                            STU20260077
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                15 Jul 2026
+                            </td>
+
+
+                            <td>
+                                01 Aug 2026
+                            </td>
+
+
+                            <td>
+                                Hostel Fee
+                            </td>
+
+
+                            <td class="amount">
+                                ₹35,000
+                            </td>
+
+
+                            <td class="amount">
+                                ₹10,000
+                            </td>
+
+
+                            <td class="balance">
+                                ₹25,000
+                            </td>
+
+
+                            <td>
+
+                                <span
+                                    class="status status-overdue">
+
+                                    Overdue
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInvoice(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="downloadInvoice(this)">
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInvoice(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CREATE INVOICE MODAL -->
+
+<div
+    class="modal"
+    id="invoiceModal">
+
+
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Create Invoice
+            </h2>
+
+
+            <button
+                class="close-btn"
+                onclick="closeInvoiceModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="invoiceForm"
+            onsubmit="saveInvoice(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Invoice Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="invoiceNumber"
+                        value="INV-2026-00127"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="invoiceStudentId"
+                        placeholder="STU20260001"
+                        required>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="invoiceStudentName"
+                        placeholder="Enter student name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Invoice Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="invoiceDate"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Due Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="invoiceDueDate"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Fee Type
+                    </label>
+
+                    <select
+                        id="invoiceFee"
+                        required>
+
+                        <option value="">
+                            Select Fee Type
+                        </option>
+
+                        <option>
+                            Tuition Fee
+                        </option>
+
+                        <option>
+                            Examination Fee
+                        </option>
+
+                        <option>
+                            Library Fee
+                        </option>
+
+                        <option>
+                            Laboratory Fee
+                        </option>
+
+                        <option>
+                            Hostel Fee
+                        </option>
+
+                        <option>
+                            Transport Fee
+                        </option>
+
+                        <option>
+                            Other Fee
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Total Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="invoiceTotal"
+                        min="0"
+                        placeholder="60000"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Paid Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="invoicePaid"
+                        min="0"
+                        value="0"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select
+                        id="invoiceStatusInput">
+
+                        <option>
+                            Paid
+                        </option>
+
+                        <option selected>
+                            Pending
+                        </option>
+
+                        <option>
+                            Overdue
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Remarks
+                    </label>
+
+                    <input
+                        type="text"
+                        id="invoiceRemarks"
+                        placeholder="Optional remarks">
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeInvoiceModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Create Invoice
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* OPEN */
+
+function openInvoiceModal() {
+
+    document
+        .getElementById("invoiceModal")
+        .style.display = "flex";
+
+}
+
+
+/* CLOSE */
+
+function closeInvoiceModal() {
+
+    document
+        .getElementById("invoiceModal")
+        .style.display = "none";
+
+}
+
+
+/* SAVE */
+
+function saveInvoice(event) {
+
+    event.preventDefault();
+
+
+    const invoiceNumber =
+        document
+        .getElementById("invoiceNumber")
+        .value;
+
+
+    const studentId =
+        document
+        .getElementById("invoiceStudentId")
+        .value;
+
+
+    const studentName =
+        document
+        .getElementById("invoiceStudentName")
+        .value;
+
+
+    const invoiceDate =
+        document
+        .getElementById("invoiceDate")
+        .value;
+
+
+    const dueDate =
+        document
+        .getElementById("invoiceDueDate")
+        .value;
+
+
+    const fee =
+        document
+        .getElementById("invoiceFee")
+        .value;
+
+
+    const total =
+        Number(
+            document
+            .getElementById("invoiceTotal")
+            .value
+        );
+
+
+    const paid =
+        Number(
+            document
+            .getElementById("invoicePaid")
+            .value
+        );
+
+
+    const status =
+        document
+        .getElementById("invoiceStatusInput")
+        .value;
+
+
+    const balance =
+        total - paid;
+
+
+    const initials =
+        studentName
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase();
+
+
+    let statusClass =
+        "status-paid";
+
+
+    if (status === "Pending") {
+
+        statusClass =
+            "status-pending";
+
+    }
+
+
+    if (status === "Overdue") {
+
+        statusClass =
+            "status-overdue";
+
+    }
+
+
+    const formattedInvoiceDate =
+        new Date(invoiceDate)
+        .toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+
+    const formattedDueDate =
+        new Date(dueDate)
+        .toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+
+    const row =
+        document.createElement("tr");
+
+
+    row.setAttribute(
+        "data-status",
+        status
+    );
+
+
+    row.setAttribute(
+        "data-fee",
+        fee
+    );
+
+
+    row.innerHTML = `
+
+        <td>
+
+            <span class="invoice-number">
+
+                ${invoiceNumber}
+
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <div class="student-name">
+
+                <div class="student-avatar">
+
+                    ${initials}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        ${studentName}
+                    </strong>
+
+                    <small>
+                        ${studentId}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </td>
+
+
+        <td>
+            ${formattedInvoiceDate}
+        </td>
+
+
+        <td>
+            ${formattedDueDate}
+        </td>
+
+
+        <td>
+            ${fee}
+        </td>
+
+
+        <td class="amount">
+
+            ₹${total.toLocaleString("en-IN")}
+
+        </td>
+
+
+        <td class="amount">
+
+            ₹${paid.toLocaleString("en-IN")}
+
+        </td>
+
+
+        <td class="${balance > 0 ? "balance" : ""}">
+
+            ₹${balance.toLocaleString("en-IN")}
+
+        </td>
+
+
+        <td>
+
+            <span class="status ${statusClass}">
+
+                ${status}
+
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <button
+                class="action-btn"
+                onclick="viewInvoice(this)">
+
+                <i class="fa-solid fa-eye"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="downloadInvoice(this)">
+
+                <i class="fa-solid fa-download"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="deleteInvoice(this)">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </td>
+
+    `;
+
+
+    document
+        .getElementById("invoiceTableBody")
+        .prepend(row);
+
+
+    document
+        .getElementById("invoiceForm")
+        .reset();
+
+
+    closeInvoiceModal();
+
+
+    alert(
+        "Invoice created successfully!"
+    );
+
+}
+
+
+/* SEARCH */
+
+function searchInvoices() {
+
+    const search =
+        document
+        .getElementById("invoiceSearch")
+        .value
+        .toLowerCase();
+
+
+    const rows =
+        document.querySelectorAll(
+            "#invoiceTableBody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        const text =
+            row.innerText.toLowerCase();
+
+
+        row.style.display =
+            text.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* FILTER */
+
+function filterInvoices() {
+
+    const status =
+        document
+        .getElementById("invoiceStatus")
+        .value;
+
+
+    const fee =
+        document
+        .getElementById("invoiceFeeType")
+        .value;
+
+
+    const rows =
+        document.querySelectorAll(
+            "#invoiceTableBody tr"
+        );
+
+
+    rows.forEach(row => {
+
+        const rowStatus =
+            row.getAttribute(
+                "data-status"
+            );
+
+
+        const rowFee =
+            row.getAttribute(
+                "data-fee"
+            );
+
+
+        const statusMatch =
+            status === "all" ||
+            status === rowStatus;
+
+
+        const feeMatch =
+            fee === "all" ||
+            fee === rowFee;
+
+
+        row.style.display =
+            statusMatch &&
+            feeMatch
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* VIEW */
+
+function viewInvoice(button) {
+
+    const row =
+        button.closest("tr");
+
+
+    const invoice =
+        row.cells[0].innerText;
+
+
+    const student =
+        row.cells[1].innerText;
+
+
+    const total =
+        row.cells[5].innerText;
+
+
+    const balance =
+        row.cells[7].innerText;
+
+
+    alert(
+
+        "Invoice Details\n\n" +
+
+        "Invoice: " + invoice +
+
+        "\nStudent: " + student +
+
+        "\nTotal: " + total +
+
+        "\nBalance: " + balance
+
+    );
+
+}
+
+
+/* DOWNLOAD */
+
+function downloadInvoice(button) {
+
+    const row =
+        button.closest("tr");
+
+
+    const invoice =
+        row.cells[0].innerText;
+
+
+    alert(
+
+        "Invoice " +
+        invoice +
+        " will be generated as a PDF."
+
+    );
+
+}
+
+
+/* DELETE */
+
+function deleteInvoice(button) {
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to delete this invoice?"
+        );
+
+
+    if (confirmation) {
+
+        button
+            .closest("tr")
+            .remove();
+
+        alert(
+            "Invoice deleted successfully."
+        );
+
+    }
+
+}
+
+
+/* EXPORT */
+
+function exportInvoices() {
+
+    alert(
+        "Invoice export will be connected to the backend later."
+    );
+
+}
+
+
+/* CLOSE OUTSIDE */
+
+window.onclick = function(event) {
+
+    const modal =
+        document.getElementById(
+            "invoiceModal"
+        );
+
+
+    if (event.target === modal) {
+
+        closeInvoiceModal();
+
+    }
+
+};
+
+</script>
+
+
+</body>
+
+</html>

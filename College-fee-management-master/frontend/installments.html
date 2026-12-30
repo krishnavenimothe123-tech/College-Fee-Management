@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Installments | CampusPay</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        .installment-page {
+            padding: 30px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+        }
+
+        .secondary-btn {
+            background: white;
+            border: 1px solid #d0d5dd;
+        }
+
+        /* STATS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-card p {
+            color: #667085;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .stat-card h2 {
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        .stat-card small {
+            color: #98a2b3;
+            font-size: 10px;
+        }
+
+        /* TABLE */
+
+        .table-card {
+            background: white;
+            border: 1px solid #eaecf0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .table-header h3 {
+            font-size: 16px;
+        }
+
+        .table-header p {
+            color: #98a2b3;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 9px 11px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        th {
+            background: #f9fafb;
+            color: #667085;
+            font-size: 10px;
+            text-align: left;
+            padding: 13px 15px;
+            border-top: 1px solid #eaecf0;
+            border-bottom: 1px solid #eaecf0;
+        }
+
+        td {
+            padding: 14px 15px;
+            font-size: 11px;
+            border-bottom: 1px solid #f2f4f7;
+        }
+
+        .student {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-weight: bold;
+            font-size: 10px;
+        }
+
+        .student strong {
+            display: block;
+        }
+
+        .student small {
+            display: block;
+            color: #98a2b3;
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        .installment-id {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: 700;
+        }
+
+        .paid-amount {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .balance {
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .paid {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .overdue {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* ACTION */
+
+        .action-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 6px;
+            background: #f2f4f7;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .action-btn:hover {
+            background: #e4e7ec;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.5);
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+
+            width: 650px;
+            max-width: 100%;
+
+            max-height: 90vh;
+            overflow-y: auto;
+
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+        .close-btn {
+            border: none;
+            background: none;
+
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+
+            padding: 10px;
+
+            border: 1px solid #d0d5dd;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+        .modal-footer {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .installment-page {
+                padding: 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+    <script src="js/auth.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <div>
+
+            <h2>CampusPay</h2>
+
+            <small>Fee Management</small>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+
+        <p class="menu-title">
+            MAIN
+        </p>
+
+
+        <a href="index.html">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="students.html">
+
+            <i class="fa-solid fa-users"></i>
+
+            Students
+
+        </a>
+
+
+        <p class="menu-title">
+            FEE MANAGEMENT
+        </p>
+
+
+        <a href="fees.html">
+
+            <i class="fa-solid fa-money-bill"></i>
+
+            Fee Structure
+
+        </a>
+
+
+        <a href="payments.html">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            Payments
+
+        </a>
+
+
+        <a href="invoices.html">
+
+            <i class="fa-solid fa-file-invoice"></i>
+
+            Invoices
+
+        </a>
+
+
+        <a href="receipts.html">
+
+            <i class="fa-solid fa-receipt"></i>
+
+            Receipts
+
+        </a>
+
+
+        <a href="scholarships.html">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            Scholarships
+
+        </a>
+
+
+        <a href="installments.html"
+           class="active">
+
+            <i class="fa-solid fa-calendar"></i>
+
+            Installments
+
+        </a>
+
+
+        <a href="refunds.html">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Refunds
+
+        </a>
+
+
+        <p class="menu-title">
+            MONITORING
+        </p>
+
+
+        <a href="reminders.html">
+
+            <i class="fa-solid fa-bell"></i>
+
+            Reminders
+
+        </a>
+
+
+        <p class="menu-title">
+            REPORTS
+        </p>
+
+
+        <a href="reports.html">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Reports
+
+        </a>
+
+
+        <p class="menu-title">
+            SYSTEM
+        </p>
+
+
+        <a href="settings.html">
+
+            <i class="fa-solid fa-gear"></i>
+
+            Settings
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="search">
+
+            <i class="fa-solid fa-search"></i>
+
+            <input
+                type="text"
+                placeholder="Search installments...">
+
+        </div>
+
+
+        <div class="admin">
+
+            <i class="fa-regular fa-bell"></i>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div>
+
+                    <strong>
+                        Admin
+                    </strong>
+
+                    <small>
+                        Finance Office
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE -->
+
+    <div class="installment-page">
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Installments
+                </h1>
+
+                <p>
+                    Manage student fee installment plans, due dates and payment status.
+                </p>
+
+            </div>
+
+
+            <div class="header-buttons">
+
+                <button
+                    class="secondary-btn"
+                    onclick="exportInstallments()">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Export
+
+                </button>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="openModal()">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Installment
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <p>
+                    Total Plans
+                </p>
+
+                <h2>
+                    524
+                </h2>
+
+                <small>
+                    Active installment plans
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>
+                    Total Amount
+                </p>
+
+                <h2>
+                    ₹86.4 L
+                </h2>
+
+                <small>
+                    Amount scheduled
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>
+                    Amount Collected
+                </p>
+
+                <h2>
+                    ₹52.8 L
+                </h2>
+
+                <small>
+                    Successfully collected
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>
+                    Pending Amount
+                </p>
+
+                <h2>
+                    ₹33.6 L
+                </h2>
+
+                <small>
+                    Yet to be collected
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-card">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+                    <h3>
+                        Installment Schedule
+                    </h3>
+
+                    <p>
+                        Track installment payments and outstanding balances
+                    </p>
+
+                </div>
+
+
+                <div class="filters">
+
+
+                    <input
+                        type="text"
+                        id="searchInstallment"
+                        placeholder="Search..."
+                        onkeyup="searchInstallments()">
+
+
+                    <select
+                        id="statusFilter"
+                        onchange="filterInstallments()">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Overdue">
+                            Overdue
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+
+                <table id="installmentTable">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                INSTALLMENT ID
+                            </th>
+
+                            <th>
+                                STUDENT
+                            </th>
+
+                            <th>
+                                FEE TYPE
+                            </th>
+
+                            <th>
+                                INSTALLMENT
+                            </th>
+
+                            <th>
+                                DUE DATE
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                            <th>
+                                PAID
+                            </th>
+
+                            <th>
+                                BALANCE
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                ACTION
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="installmentBody">
+
+
+                        <!-- ROW 1 -->
+
+                        <tr data-status="Paid">
+
+                            <td class="installment-id">
+                                INS-2026-001
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        NT
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Neha Tabassum
+                                        </strong>
+
+                                        <small>
+                                            STU20260041
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                Tuition Fee
+                            </td>
+
+
+                            <td>
+                                1 of 3
+                            </td>
+
+
+                            <td>
+                                10 Jun 2026
+                            </td>
+
+
+                            <td class="amount">
+                                ₹20,000
+                            </td>
+
+
+                            <td class="paid-amount">
+                                ₹20,000
+                            </td>
+
+
+                            <td>
+                                ₹0
+                            </td>
+
+
+                            <td>
+
+                                <span class="status paid">
+                                    Paid
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInstallment(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInstallment(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 2 -->
+
+                        <tr data-status="Pending">
+
+                            <td class="installment-id">
+                                INS-2026-002
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        NT
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Neha Tabassum
+                                        </strong>
+
+                                        <small>
+                                            STU20260041
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                Tuition Fee
+                            </td>
+
+
+                            <td>
+                                2 of 3
+                            </td>
+
+
+                            <td>
+                                10 Sep 2026
+                            </td>
+
+
+                            <td class="amount">
+                                ₹20,000
+                            </td>
+
+
+                            <td class="paid-amount">
+                                ₹0
+                            </td>
+
+
+                            <td class="balance">
+                                ₹20,000
+                            </td>
+
+
+                            <td>
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInstallment(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInstallment(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 3 -->
+
+                        <tr data-status="Overdue">
+
+                            <td class="installment-id">
+                                INS-2026-003
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        AR
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Arjun Reddy
+                                        </strong>
+
+                                        <small>
+                                            STU20260108
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                Hostel Fee
+                            </td>
+
+
+                            <td>
+                                1 of 2
+                            </td>
+
+
+                            <td>
+                                05 Aug 2026
+                            </td>
+
+
+                            <td class="amount">
+                                ₹25,000
+                            </td>
+
+
+                            <td class="paid-amount">
+                                ₹10,000
+                            </td>
+
+
+                            <td class="balance">
+                                ₹15,000
+                            </td>
+
+
+                            <td>
+
+                                <span class="status overdue">
+                                    Overdue
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInstallment(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInstallment(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 4 -->
+
+                        <tr data-status="Paid">
+
+                            <td class="installment-id">
+                                INS-2026-004
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        SK
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Saima Khan
+                                        </strong>
+
+                                        <small>
+                                            STU20260077
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                Tuition Fee
+                            </td>
+
+
+                            <td>
+                                1 of 2
+                            </td>
+
+
+                            <td>
+                                01 Aug 2026
+                            </td>
+
+
+                            <td class="amount">
+                                ₹30,000
+                            </td>
+
+
+                            <td class="paid-amount">
+                                ₹30,000
+                            </td>
+
+
+                            <td>
+                                ₹0
+                            </td>
+
+
+                            <td>
+
+                                <span class="status paid">
+                                    Paid
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInstallment(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInstallment(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- ROW 5 -->
+
+                        <tr data-status="Pending">
+
+                            <td class="installment-id">
+                                INS-2026-005
+                            </td>
+
+
+                            <td>
+
+                                <div class="student">
+
+                                    <div class="avatar">
+                                        RM
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Rahul Mehta
+                                        </strong>
+
+                                        <small>
+                                            STU20260091
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                Examination Fee
+                            </td>
+
+
+                            <td>
+                                2 of 2
+                            </td>
+
+
+                            <td>
+                                20 Sep 2026
+                            </td>
+
+
+                            <td class="amount">
+                                ₹10,000
+                            </td>
+
+
+                            <td class="paid-amount">
+                                ₹0
+                            </td>
+
+
+                            <td class="balance">
+                                ₹10,000
+                            </td>
+
+
+                            <td>
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="action-btn"
+                                    onclick="viewInstallment(this)">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn"
+                                    onclick="deleteInstallment(this)">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADD INSTALLMENT MODAL -->
+
+<div
+    class="modal"
+    id="installmentModal">
+
+
+    <div class="modal-content">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Add Installment
+            </h2>
+
+
+            <button
+                class="close-btn"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="installmentForm"
+            onsubmit="addInstallment(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Installment ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="installmentId"
+                        value="INS-2026-006"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="STU20260001"
+                        required>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter student name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Fee Type
+                    </label>
+
+                    <select
+                        id="feeType"
+                        required>
+
+                        <option value="">
+                            Select Fee Type
+                        </option>
+
+                        <option>
+                            Tuition Fee
+                        </option>
+
+                        <option>
+                            Hostel Fee
+                        </option>
+
+                        <option>
+                            Examination Fee
+                        </option>
+
+                        <option>
+                            Library Fee
+                        </option>
+
+                        <option>
+                            Transport Fee
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Installment Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="installmentNumber"
+                        placeholder="1 of 3"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Due Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dueDate"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Total Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="totalAmount"
+                        min="0"
+                        placeholder="20000"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Paid Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="paidAmount"
+                        min="0"
+                        value="0"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select
+                        id="installmentStatus"
+                        required>
+
+                        <option>
+                            Pending
+                        </option>
+
+                        <option>
+                            Paid
+                        </option>
+
+                        <option>
+                            Overdue
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn">
+
+                    Add Installment
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* OPEN MODAL */
+
+function openModal() {
+
+    document
+        .getElementById("installmentModal")
+        .style.display = "flex";
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeModal() {
+
+    document
+        .getElementById("installmentModal")
+        .style.display = "none";
+
+}
+
+
+/* ADD INSTALLMENT */
+
+function addInstallment(event) {
+
+    event.preventDefault();
+
+
+    const id =
+        document
+        .getElementById("installmentId")
+        .value;
+
+
+    const studentId =
+        document
+        .getElementById("studentId")
+        .value;
+
+
+    const studentName =
+        document
+        .getElementById("studentName")
+        .value;
+
+
+    const feeType =
+        document
+        .getElementById("feeType")
+        .value;
+
+
+    const installmentNumber =
+        document
+        .getElementById("installmentNumber")
+        .value;
+
+
+    const dueDate =
+        document
+        .getElementById("dueDate")
+        .value;
+
+
+    const totalAmount =
+        Number(
+            document
+            .getElementById("totalAmount")
+            .value
+        );
+
+
+    const paidAmount =
+        Number(
+            document
+            .getElementById("paidAmount")
+            .value
+        );
+
+
+    const status =
+        document
+        .getElementById("installmentStatus")
+        .value;
+
+
+    const balance =
+        totalAmount - paidAmount;
+
+
+    const initials =
+        studentName
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase();
+
+
+    let statusClass =
+        "pending";
+
+
+    if (status === "Paid") {
+
+        statusClass = "paid";
+
+    }
+
+
+    if (status === "Overdue") {
+
+        statusClass = "overdue";
+
+    }
+
+
+    const formattedDate =
+        new Date(dueDate)
+        .toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+
+    const row =
+        document.createElement("tr");
+
+
+    row.setAttribute(
+        "data-status",
+        status
+    );
+
+
+    row.innerHTML = `
+
+        <td class="installment-id">
+            ${id}
+        </td>
+
+
+        <td>
+
+            <div class="student">
+
+                <div class="avatar">
+                    ${initials}
+                </div>
+
+                <div>
+
+                    <strong>
+                        ${studentName}
+                    </strong>
+
+                    <small>
+                        ${studentId}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </td>
+
+
+        <td>
+            ${feeType}
+        </td>
+
+
+        <td>
+            ${installmentNumber}
+        </td>
+
+
+        <td>
+            ${formattedDate}
+        </td>
+
+
+        <td class="amount">
+            ₹${totalAmount.toLocaleString("en-IN")}
+        </td>
+
+
+        <td class="paid-amount">
+            ₹${paidAmount.toLocaleString("en-IN")}
+        </td>
+
+
+        <td class="balance">
+            ₹${balance.toLocaleString("en-IN")}
+        </td>
+
+
+        <td>
+
+            <span class="status ${statusClass}">
+                ${status}
+            </span>
+
+        </td>
+
+
+        <td>
+
+            <button
+                class="action-btn"
+                onclick="viewInstallment(this)">
+
+                <i class="fa-solid fa-eye"></i>
+
+            </button>
+
+
+            <button
+                class="action-btn"
+                onclick="deleteInstallment(this)">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        </td>
+
+    `;
+
+
+    document
+        .getElementById("installmentBody")
+        .prepend(row);
+
+
+    document
+        .getElementById("installmentForm")
+        .reset();
+
+
+    closeModal();
+
+
+    alert(
+        "Installment added successfully!"
+    );
+
+}
+
+
+/* SEARCH */
+
+function searchInstallments() {
+
+    const search =
+        document
+        .getElementById("searchInstallment")
+        .value
+        .toLowerCase();
+
+
+    const rows =
+        document.querySelectorAll(
+            "#installmentBody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const text =
+            row.innerText.toLowerCase();
+
+
+        row.style.display =
+            text.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+
+/* FILTER */
+
+function filterInstallments() {
+
+    const status =
+        document
+        .getElementById("statusFilter")
+        .value;
+
+
+    const rows =
+        document.querySelectorAll(
+            "#installmentBody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+        const rowStatus =
+            row.getAttribute(
+                "data-status"
+            );
+
+
+        if (
+            status === "all" ||
+            status === rowStatus
+        ) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+/* VIEW */
+
+function viewInstallment(button) {
+
+    const row =
+        button.closest("tr");
+
+
+    const student =
+        row.cells[1]
+        .querySelector("strong")
+        .innerText;
+
+
+    const studentId =
+        row.cells[1]
+        .querySelector("small")
+        .innerText;
+
+
+    alert(
+
+        "INSTALLMENT DETAILS\n\n" +
+
+        "Installment ID: " +
+        row.cells[0].innerText.trim() +
+
+        "\nStudent: " +
+        student +
+
+        "\nStudent ID: " +
+        studentId +
+
+        "\nFee Type: " +
+        row.cells[2].innerText.trim() +
+
+        "\nInstallment: " +
+        row.cells[3].innerText.trim() +
+
+        "\nDue Date: " +
+        row.cells[4].innerText.trim() +
+
+        "\nAmount: " +
+        row.cells[5].innerText.trim() +
+
+        "\nPaid: " +
+        row.cells[6].innerText.trim() +
+
+        "\nBalance: " +
+        row.cells[7].innerText.trim() +
+
+        "\nStatus: " +
+        row.cells[8].innerText.trim()
+
+    );
+
+}
+
+
+/* DELETE */
+
+function deleteInstallment(button) {
+
+    const row =
+        button.closest("tr");
+
+
+    const student =
+        row.cells[1]
+        .querySelector("strong")
+        .innerText;
+
+
+    const confirmation =
+        confirm(
+            "Delete installment for " +
+            student +
+            "?"
+        );
+
+
+    if (confirmation) {
+
+        row.remove();
+
+        alert(
+            "Installment deleted successfully."
+        );
+
+    }
+
+}
+
+
+/* EXPORT CSV */
+
+function exportInstallments() {
+
+    const rows =
+        document.querySelectorAll(
+            "#installmentBody tr"
+        );
+
+
+    let csv =
+        "Installment ID,Student,Student ID,Fee Type,Installment,Due Date,Amount,Paid,Balance,Status\n";
+
+
+    rows.forEach(function(row) {
+
+        const student =
+            row.cells[1]
+            .querySelector("strong")
+            .innerText;
+
+
+        const studentId =
+            row.cells[1]
+            .querySelector("small")
+            .innerText;
+
+
+        csv +=
+
+            `"${row.cells[0].innerText.trim()}","${student}","${studentId}","${row.cells[2].innerText.trim()}","${row.cells[3].innerText.trim()}","${row.cells[4].innerText.trim()}","${row.cells[5].innerText.trim()}","${row.cells[6].innerText.trim()}","${row.cells[7].innerText.trim()}","${row.cells[8].innerText.trim()}"\n`;
+
+    });
+
+
+    const blob =
+        new Blob(
+            [csv],
+            {
+                type: "text/csv"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+
+    link.download =
+        "installments.csv";
+
+
+    document.body.appendChild(link);
+
+
+    link.click();
+
+
+    document.body.removeChild(link);
+
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+window.onclick = function(event) {
+
+    const modal =
+        document.getElementById(
+            "installmentModal"
+        );
+
+
+    if (event.target === modal) {
+
+        closeModal();
+
+    }
+
+};
+
+</script>
+
+
+</body>
+
+</html>

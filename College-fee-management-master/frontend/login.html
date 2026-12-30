@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CampusPay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SIDE */
+
+        .login-left {
+            width: 55%;
+            background: #4f46e5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .login-left-content {
+            max-width: 500px;
+        }
+
+        .college-logo {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .login-left h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .login-left p {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .features {
+            margin-top: 35px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0;
+            font-size: 13px;
+        }
+
+        .feature i {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* RIGHT SIDE */
+
+        .login-right {
+            width: 45%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .mobile-logo {
+            display: none;
+        }
+
+        .login-box h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: #667085;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 7px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #98a2b3;
+            font-size: 13px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 40px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .input-box input:focus {
+            border-color: #4f46e5;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #98a2b3;
+            cursor: pointer;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10px;
+            color: #667085;
+        }
+
+        .forgot {
+            color: #4f46e5;
+            font-size: 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #4f46e5;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #4338ca;
+        }
+
+        .error-message {
+            display: none;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            border-radius: 7px;
+            padding: 10px;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        .success-message {
+            display: none;
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            border-radius: 7px;
+            padding: 10px;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        .demo-login {
+            margin-top: 25px;
+            padding: 14px;
+            background: #f9fafb;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .demo-login p {
+            margin: 3px;
+            font-size: 10px;
+            color: #667085;
+        }
+
+        .demo-login strong {
+            color: #344054;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #98a2b3;
+        }
+
+
+        @media(max-width: 800px) {
+
+            .login-left {
+                display: none;
+            }
+
+            .login-right {
+                width: 100%;
+            }
+
+            .mobile-logo {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-bottom: 30px;
+                color: #4f46e5;
+                font-weight: 700;
+            }
+
+            .mobile-logo i {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-page">
+
+
+    <!-- LEFT -->
+
+    <div class="login-left">
+
+        <div class="login-left-content">
+
+            <div class="college-logo">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+            </div>
+
+
+            <h1>
+                CampusPay
+            </h1>
+
+
+            <p>
+                College Fee Management System
+            </p>
+
+
+            <p>
+                Manage student fees, payments, invoices,
+                scholarships, receipts and financial reports
+                from one centralized platform.
+            </p>
+
+
+            <div class="features">
+
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+                        Student & Fee Management
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                    <span>
+                        Payment & Receipt Management
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    <span>
+                        Financial Reports & Analytics
+                    </span>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Secure Administration
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT -->
+
+    <div class="login-right">
+
+        <div class="login-box">
+
+
+            <div class="mobile-logo">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+                <span>
+                    CampusPay
+                </span>
+
+            </div>
+
+
+            <h2>
+                Welcome Back
+            </h2>
+
+
+            <p class="login-subtitle">
+                Sign in to access the fee management dashboard.
+            </p>
+
+
+            <div
+                id="errorMessage"
+                class="error-message">
+
+                Invalid username or password.
+
+            </div>
+
+
+            <div
+                id="successMessage"
+                class="success-message">
+
+                Login successful. Redirecting...
+
+            </div>
+
+
+            <!-- USERNAME -->
+
+            <div class="form-group">
+
+                <label>
+                    Username
+                </label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username">
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password">
+
+                    <i
+                        class="fa-solid fa-eye password-toggle"
+                        id="togglePassword"
+                        onclick="togglePassword()">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPTIONS -->
+
+            <div class="login-options">
+
+                <label class="remember">
+
+                    <input
+                        type="checkbox"
+                        id="rememberMe">
+
+                    Remember me
+
+                </label>
+
+
+                <a
+                    class="forgot"
+                    onclick="forgotPassword()">
+
+                    Forgot password?
+
+                </a>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <button
+                class="login-btn"
+                onclick="login()">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                &nbsp; Sign In
+
+            </button>
+
+
+            <!-- DEMO -->
+
+            <div class="demo-login">
+
+                <p>
+                    Demo Login
+                </p>
+
+                <p>
+                    Username:
+                    <strong>admin</strong>
+                </p>
+
+                <p>
+                    Password:
+                    <strong>admin123</strong>
+                </p>
+
+            </div>
+
+
+            <div class="login-footer">
+
+                © 2026 CampusPay · College Fee Management System
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/login.js"></script>
+
+</body>
+
+</html>
